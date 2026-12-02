@@ -35,7 +35,7 @@ const T = {
   },
 };
 const AREAS = {
-  reverse: { ar: 'المرونة الذهنية وتنسيق اليد والعين', en: 'flexible thinking and hand–eye coordination' },
+  reverse: { ar: 'المرونة الذهنية وضبط الاندفاع', en: 'flexible thinking and self-control' },
   glitch: { ar: 'التركيز والانتباه', en: 'focus and attention' },
   secret: { ar: 'فكّ الشيفرات واكتشاف الأنماط', en: 'decoding and spotting patterns' },
   detective: { ar: 'الملاحظة والوعي بالذكاء الاصطناعي', en: 'observation and AI awareness' },
@@ -56,7 +56,7 @@ export function highlight(m, lang) {
   const n = (v) => (v == null ? null : v);
   const parts = [];
   switch (m.mission_id) {
-    case 'reverse': parts.push(ar ? `وصل إلى المخرج بعد ${mmss(a.duration_ms, lang)}` : `Reached the exit in ${mmss(a.duration_ms, lang)}`); if (n(s.walls) != null) parts.push(ar ? `اصطدم بالجدران ${s.walls} مرة` : `${s.walls} wall bumps`); break;
+    case 'reverse': if (n(s.correct) != null) { parts.push(ar ? `${s.correct} إجابة صحيحة من ${s.total}` : `${s.correct} of ${s.total} correct`); break; } parts.push(ar ? `وصل إلى المخرج بعد ${mmss(a.duration_ms, lang)}` : `Reached the exit in ${mmss(a.duration_ms, lang)}`); if (n(s.walls) != null) parts.push(ar ? `اصطدم بالجدران ${s.walls} مرة` : `${s.walls} wall bumps`); break;
     case 'glitch': if (n(s.correct) != null) parts.push(ar ? `${s.correct} إجابة صحيحة من ${s.total}` : `${s.correct} of ${s.total} correct`); break;
     case 'secret': parts.push(ar ? 'فتح الخزنة السرية' : 'Opened the secret safe'); if (n(s.hints)) parts.push(ar ? `استخدم ${s.hints} تلميح` : `${s.hints} hint(s) used`); break;
     case 'detective': if (n(s.correct) != null) parts.push(ar ? `اكتشف ${s.correct} من ${s.total} أخطاء` : `Spotted ${s.correct} of ${s.total} mistakes`); break;

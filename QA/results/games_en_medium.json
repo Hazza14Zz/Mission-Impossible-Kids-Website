@@ -1,0 +1,207 @@
+{
+  "at": "2026-12-02T19:38:21.759Z",
+  "lang": "en",
+  "level": "medium",
+  "results": [
+    {
+      "game": "reverse",
+      "lang": "en",
+      "level": "medium",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 9499,
+      "ok": true
+    },
+    {
+      "game": "reverse",
+      "lang": "en",
+      "level": "medium",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 14143,
+      "ok": true
+    },
+    {
+      "game": "glitch",
+      "lang": "en",
+      "level": "medium",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 4812,
+      "ok": true
+    },
+    {
+      "game": "secret",
+      "lang": "en",
+      "level": "medium",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 2350,
+      "ok": true
+    },
+    {
+      "game": "detective",
+      "lang": "en",
+      "level": "medium",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 4872,
+      "ok": true
+    },
+    {
+      "game": "memory",
+      "lang": "en",
+      "level": "medium",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 30050,
+      "ok": true
+    },
+    {
+      "game": "robot",
+      "lang": "en",
+      "level": "medium",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 11571,
+      "ok": true
+    },
+    {
+      "game": "sound",
+      "lang": "en",
+      "level": "medium",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 16502,
+      "ok": true
+    },
+    {
+      "game": "tower",
+      "lang": "en",
+      "level": "medium",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "volunteer",
+      "ms": 437,
+      "ok": true
+    },
+    {
+      "game": "engineer",
+      "lang": "en",
+      "level": "medium",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "volunteer",
+      "ms": 544,
+      "ok": true
+    },
+    {
+      "game": "glitch",
+      "lang": "en",
+      "level": "medium",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 4851,
+      "ok": true
+    },
+    {
+      "game": "detective",
+      "lang": "en",
+      "level": "medium",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 3079,
+      "ok": true
+    },
+    {
+      "game": "secret",
+      "lang": "en",
+      "level": "medium",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 1855,
+      "ok": true,
+      "wrong_tries": 2
+    },
+    {
+      "game": "memory",
+      "lang": "en",
+      "level": "medium",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 30033,
+      "ok": true
+    },
+    {
+      "game": "robot",
+      "lang": "en",
+      "level": "medium",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 13968,
+      "ok": true
+    },
+    {
+      "game": "sound",
+      "lang": "en",
+      "level": "medium",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 14762,
+      "ok": true
+    },
+    {
+      "game": "tower",
+      "lang": "en",
+      "level": "medium",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "volunteer",
+      "ms": 435,
+      "ok": true
+    },
+    {
+      "game": "engineer",
+      "lang": "en",
+      "level": "medium",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "volunteer",
+      "ms": 499,
+      "ok": true
+    }
+  ],
+  "browserErrors": []
+}

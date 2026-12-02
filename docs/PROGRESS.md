@@ -29,3 +29,10 @@ Follow-up user instructions after the first prompt:
 - Dual Control auto-assigns connected pads (`pads.autoAssign`); a stale assignment falls back to keyboard instead of blocking; A/Start on any pad starts the race.
 - Backend static cache changed max-age=3600 -> no-cache (old JS was being served after updates).
 - Tests: tests/e2e/padnav_desktop.mjs 11/11 AR+EN, dual_desktop ar medium 19/19, unit 53/53. All pads SIMULATED via the native bridge; no physical controller tested.
+
+## 2026-12-02 (night) — Reverse Brain redesigned, live e-mail tested
+- Reverse Brain is now "do the opposite" (games/reverse.js): arrow/word shown, press the OPPOSITE; hard adds a GREEN card = same way (rule switching). Old reversed-maze kept in games/maze.js but unused by the screen.
+- Fixed: feedback CSS class collided with the ▶ button class; test tool now emulates window focus (a blurred window auto-pauses games).
+- Brevo: key stored only via DPAPI secrets in the data folder (never in git); verified sender hazzatiger2023@gmail.com; live mode on. A real report e-mail with PDF was sent and Brevo reported "delivered".
+- Brevo blocks unknown IPs unless "authorised IPs" is disabled in the Brevo account — must be off for the venue network.
+- Tests: unit 56/56; games EN medium 18/18; reverse AR easy/medium/hard win+fail all pass.

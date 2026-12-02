@@ -64,8 +64,9 @@ export const STRINGS = {
   try_again: s('حاول مجددًا', 'Try again'), next_mission: s('المهمة التالية', 'Next mission'), attempt_n: s('المحاولة {n}', 'Attempt {n}'), team_result: s('نتيجة الفريق', 'Team result'),
   res_correct: s('الإجابات الصحيحة: {n} من {total}', 'Correct answers: {n} of {total}'), res_time: s('الوقت', 'Time'),
   // ---------- mission briefs
-  m_reverse_tag: s('الأسهم تعمل بشكل معكوس!', 'The arrows work backwards!'),
-  m_reverse_s1: s('اضغط ◀ فيتحرك العميل ▶', 'Press ◀ and the agent moves ▶'), m_reverse_s2: s('الأعلى والأسفل عاديان', 'Up and down work normally'), m_reverse_s3: s('أوصل العميل إلى العلم', 'Get the agent to the flag'),
+  m_reverse_tag: s('افعل العكس! هل يستطيع عقلك أن يقاوم؟', 'Do the opposite! Can your brain resist?'),
+  m_reverse_s1: s('يظهر سهم أو كلمة اتجاه', 'An arrow or a direction word appears'), m_reverse_s2: s('اضغط الاتجاه المعاكس: إذا رأيت فوق اضغط تحت', 'Press the OPPOSITE way: see UP, press DOWN'), m_reverse_s3: s('في الصعب: البطاقة الخضراء تعني نفس الاتجاه', 'Hard level: a GREEN card means the SAME way'),
+  rv_q_opp: s('اضغط عكس الاتجاه!', 'Press the OPPOSITE way!'), rv_q_same: s('بطاقة خضراء: اضغط نفس الاتجاه!', 'Green card: press the SAME way!'), rv_blue: s('أزرق = عكس', 'Blue = opposite'), rv_green: s('أخضر = نفس الاتجاه', 'Green = same way'),
   m_glitch_tag: s('انظر إلى لون الحبر لا إلى الكلمة!', 'Look at the ink colour, not the word!'),
   m_glitch_s1: s('ستظهر كلمة ملوّنة', 'A coloured word appears'), m_glitch_s2: s('تجاهل معنى الكلمة', 'Ignore what the word says'), m_glitch_s3: s('اختر لون الحبر', 'Pick the ink colour'),
   m_secret_tag: s('فُكّ الشيفرة وافتح الخزنة!', 'Crack the code and open the safe!'),

@@ -26,6 +26,7 @@ export async function attach(port, { errors = [] } = {}) {
   };
   const send = (method, params = {}) => new Promise((res, rej) => { const i = ++id; pending.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params })); });
   await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable'); await send('Log.clear'); errors.length = 0;
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true }).catch(() => {});   // window focus is not needed for tests (a blurred window auto-pauses games)
 
   const evalRaw = async (expression) => {
     const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true });

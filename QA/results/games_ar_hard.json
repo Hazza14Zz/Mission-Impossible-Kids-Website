@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-02T19:32:44.277Z",
+  "lang": "ar",
+  "level": "hard",
+  "results": [
+    {
+      "game": "reverse",
+      "lang": "ar",
+      "level": "hard",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 11006,
+      "ok": true
+    },
+    {
+      "game": "reverse",
+      "lang": "ar",
+      "level": "hard",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 16908,
+      "ok": true
+    }
+  ],
+  "browserErrors": []
+}

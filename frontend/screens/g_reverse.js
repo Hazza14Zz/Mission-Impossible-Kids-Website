@@ -1,97 +1,67 @@
-import { T, t } from '/js/i18n.js';
-import { art } from '/js/art.js';
-import { icon } from '/js/icons.js';
+// Reverse Brain — "do the opposite" (see games/reverse.js). Works with touch/mouse, keyboard arrows and any gamepad.
+import { T, t, getLang } from '/js/i18n.js';
 import { sfx } from '/js/audio.js';
-import { padNav, fmtTime, lineTime } from '/js/gamekit.js';
-import { mazeFor, tryMove, DIRS } from '/games/maze.js';
+import { padNav, wait } from '/js/gamekit.js';
+import { makeRounds, isCorrect, passes, REVERSE_CONFIG, DIR_WORDS, ARROWS } from '/games/reverse.js';
 
-const tries = {};
 export default function mount(root, ctx) {
   const { sc, level, clock } = ctx;
-  const idx = (tries[level] = (tries[level] || 0) + 1) - 1;
-  let practice = localStorage.getItem('mi.rev.tut') !== '1';
-  let maze, pos, walls = 0, moves = 0, done = false, lastMove = 0;
+  const cfg = REVERSE_CONFIG[level], rounds = makeRounds(level), lang = getLang();
+  let i = 0, correct = 0, wrong = 0, timeouts = 0, locked = true, qTimer = null;
+  const log = [];
+  window.__game = { rounds, get i() { return i; }, get locked() { return locked; } };   // read-only handle for browser tests
 
-  function build() {
-    maze = practice ? mazeFor('tutorial', 0) : mazeFor(level, idx);
-    pos = maze.start.slice();
-    window.__game = { maze, get pos() { return pos; }, get practice() { return practice; } }; // read-only handle for browser tests
-    const cell = Math.min(56 / maze.cols, 25 / maze.rows, 9);   // must fit 1280x720 under the bars
-    const cells = [];
-    for (let y = 0; y < maze.rows; y++) for (let x = 0; x < maze.cols; x++) {
-      const c = maze.cells[y][x];
-      cells.push(`<i class="mc ${c.N ? 'n' : ''} ${c.E ? 'e' : ''} ${c.S ? 's' : ''} ${c.W ? 'w' : ''}" style="grid-column:${x + 1};grid-row:${y + 1}"></i>`);
-    }
-    const limit = !practice && maze.timeLimit && !ctx.noTimers ? maze.timeLimit : 0;
+  function round() {
+    const r = rounds[i]; locked = false;
+    const useTimer = cfg.timer && !ctx.noTimers;
     root.innerHTML = `
-    <div class="rev" style="--cell:${cell}rem">
-      <div class="rev-board-wrap">
-        <div class="rev-top">
-          ${practice ? `<span class="banner">${T('rev_practice')}</span>` : `<span class="chip">${T('rev_walls')}: <b id="wcount">0</b></span>`}
-          ${limit ? `<span class="chip timer" id="timer">${fmtTime(limit * 1000)}</span>` : ''}
-          <span class="banner rev-rule">${T('rev_rule')}</span>
-          ${practice ? `<button class="btn small ghost-dark" id="skipprac">${T('skip_practice')}</button>` : ''}
-        </div>
-        <div class="rev-board" dir="ltr" style="grid-template-columns:repeat(${maze.cols},var(--cell));grid-template-rows:repeat(${maze.rows},var(--cell))">
-          ${cells.join('')}
-          <span class="goal" style="grid-column:${maze.exit[0] + 1};grid-row:${maze.exit[1] + 1}">${icon('flag')}</span>
-          <span class="startdot" style="grid-column:1;grid-row:1"></span>
-          <div class="agentpiece" id="agentp">${art('agent')}</div>
+    <div class="rv">
+      <div class="dots big">${rounds.map((_, k) => `<i class="${k < i ? 'on' : k === i ? 'cur' : ''}"></i>`).join('')}</div>
+      ${useTimer ? '<div class="tbar"><i id="tbar" style="width:100%"></i></div>' : ''}
+      <p class="rv-q ${r.rule}">${T(r.rule === 'same' ? 'rv_q_same' : 'rv_q_opp')}</p>
+      <div class="rv-main">
+        <div class="rv-card ${r.rule}" dir="ltr">${r.show === 'arrow' ? `<span class="rv-arrow">${ARROWS[r.dir]}</span>` : `<span class="rv-word" lang="${lang}">${DIR_WORDS[r.dir][lang]}</span>`}</div>
+        <div class="pad rv-pad" dir="ltr" aria-label="controls">
+          <button class="pbtn up" data-k="up" aria-label="up">▲</button>
+          <button class="pbtn left" data-k="left" aria-label="left">◀</button>
+          <button class="pbtn right" data-k="right" aria-label="right">▶</button>
+          <button class="pbtn down" data-k="down" aria-label="down">▼</button>
         </div>
       </div>
-      <div class="pad" dir="ltr" aria-label="controls">
-        <button class="pbtn up" data-k="up" aria-label="up">▲</button>
-        <button class="pbtn left" data-k="left" aria-label="left">◀</button>
-        <button class="pbtn right" data-k="right" aria-label="right">▶</button>
-        <button class="pbtn down" data-k="down" aria-label="down">▼</button>
-      </div>
+      ${cfg.switchRule ? `<p class="rv-legend"><b class="opposite">■ ${T('rv_blue')}</b> <b class="same">■ ${T('rv_green')}</b></p>` : ''}
     </div>`;
-    place(false);
-    if (limit) {
-      const tm = root.querySelector('#timer');
-      sc.interval(() => {
-        if (done || clock.paused) return;
-        const left = limit * 1000 - clock.now();
-        tm.textContent = fmtTime(left); tm.classList.toggle('low', left < 10000);
-        if (left <= 0) end(false);
-      }, 200);
+    root.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); answer(b.dataset.k); }));
+    if (useTimer) {
+      const bar = root.querySelector('#tbar'); let elapsed = 0, last = performance.now();
+      qTimer = sc.interval(() => {
+        const n = performance.now(); if (!clock.paused) elapsed += n - last; last = n;
+        bar.style.width = Math.max(0, 100 - (elapsed / (cfg.timer * 1000)) * 100) + '%';
+        if (elapsed >= cfg.timer * 1000 && !locked) answer(null);
+      }, 60);
     }
-    const sp = root.querySelector('#skipprac'); if (sp) sp.onclick = endPractice;
-    root.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); press(b.dataset.k); }));
   }
-  function place(animate = true) {
-    const p = root.querySelector('#agentp'); if (!p) return;
-    p.style.transform = `translate(calc(${pos[0]} * var(--cell)), calc(${pos[1]} * var(--cell)))`;
-  }
-  function press(key) {
-    if (done || ctx.clock.paused) return;
-    const now = performance.now(); if (now - lastMove < 80) return; lastMove = now;
-    const r = tryMove(maze, pos, key);
-    const p = root.querySelector('#agentp');
-    if (r.blocked) {
-      if (!practice) { walls++; const w = root.querySelector('#wcount'); if (w) w.textContent = walls; }
-      sfx.bump(); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake');
-      return;
-    }
-    pos = r.pos; moves++; sfx.step(); place();
-    if (pos[0] === maze.exit[0] && pos[1] === maze.exit[1]) practice ? endPractice() : end(true);
-  }
-  function endPractice() {
-    localStorage.setItem('mi.rev.tut', '1'); practice = false; sfx.good(); build(); clock.start();
-  }
-  function end(win) {
-    if (done) return; done = true;
-    const ms = clock.now();
-    ctx.finish({
-      status: win ? 'pass' : 'fail', reason: win ? null : 'time_expired', duration_ms: Math.round(ms),
-      stats: { walls, moves, level, maze: idx, completed: win },
-      lines: [lineTime(ms), t('rev_walls') + ': ' + walls],
-    });
+  async function answer(picked) {
+    if (locked || clock.paused) return; locked = true;
+    if (qTimer) { sc.clear(qTimer); qTimer = null; }
+    const r = rounds[i], ok = picked != null && isCorrect(r, picked);
+    if (picked == null) timeouts++;
+    if (ok) correct++; else wrong++;
+    log.push({ dir: r.dir, rule: r.rule, picked });
+    root.querySelectorAll('.pbtn').forEach((b) => { if (b.dataset.k === r.answer) b.classList.add('is-ok'); else if (b.dataset.k === picked) b.classList.add('is-bad'); });
+    if (ok) sfx.good(); else sfx.bad();
+    const fb = document.createElement('div'); fb.className = 'gl-fb ' + (ok ? 'ok' : 'no'); fb.textContent = ok ? '✓' : picked == null ? '⏱' : '✗';
+    root.querySelector('.rv').appendChild(fb);
+    if (!(await wait(ctx, ok ? 700 : 1300))) return;
+    if (++i >= rounds.length) {
+      const pass = passes(level, correct), ms = clock.now();
+      ctx.finish({ status: pass ? 'pass' : 'fail', reason: pass ? null : 'wrong_answer', duration_ms: Math.round(ms),
+        stats: { correct, wrong, total: rounds.length, timeouts, need: cfg.pass, level, log },
+        lines: [t('res_correct', { n: correct, total: rounds.length }), t('gl_need', { n: cfg.pass })] });
+    } else round();
   }
   const keymap = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
-  sc.on(document, 'keydown', (e) => { const k = keymap[e.key]; if (k) { e.preventDefault(); press(k); } });
-  padNav(sc, press);
-  build();
-  if (!practice) clock.start();
-  return { destroy() { done = true; } };
+  sc.on(document, 'keydown', (e) => { const k = keymap[e.key]; if (k) { e.preventDefault(); if (!e.repeat) answer(k); } });
+  padNav(sc, (dir) => answer(dir), { repeatMs: 100000 });   // one answer per D-pad press, no auto-repeat
+  clock.start(); round();
+  return {};
 }

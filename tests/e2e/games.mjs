@@ -40,17 +40,13 @@ async function lastAttempt(agent, mission) {
 // ---- per-game drivers: each returns when its game has been played to the requested outcome
 const drivers = {
   async reverse(win) {
-    for (let guard = 0; guard < 4; guard++) {
+    const K = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
+    for (const t0 = Date.now(); Date.now() - t0 < 90000;) {
       if (await page.locator('.resultscr').count()) return;
-      const path = await page.evaluate(async () => { const { solveMaze } = await import('/games/maze.js'); const g = window.__game; return { p: solveMaze({ ...g.maze }), pos: g.pos }; });
-      const moves = []; // convert cell path to key presses (horizontal keys are reversed)
-      for (let k = 1; k < path.p.length; k++) {
-        const dx = path.p[k][0] - path.p[k - 1][0], dy = path.p[k][1] - path.p[k - 1][1];
-        moves.push(dx === 1 ? 'ArrowLeft' : dx === -1 ? 'ArrowRight' : dy === 1 ? 'ArrowDown' : 'ArrowUp');
-      }
-      if (!win) { await sleep(1500); return 'skip-wait'; }
-      for (const m of moves) { await page.keyboard.press(m); await sleep(110); }
-      await sleep(600);
+      const st = await page.evaluate(() => { const g = window.__game; return g && !g.locked ? { ans: g.rounds[g.i].answer, i: g.i } : null; });
+      if (!st) { await sleep(150); continue; }
+      await page.keyboard.press(K[win ? st.ans : (st.ans === 'up' ? 'left' : 'up')]);
+      await sleep(400);
     }
   },
   async glitch(win) {
@@ -129,7 +125,7 @@ const drivers = {
 };
 drivers.tower = drivers.physical; drivers.engineer = drivers.physical;
 
-const plan = [['reverse', true], ['glitch', true], ['secret', true], ['detective', true], ['memory', true], ['robot', true], ['sound', true], ['tower', true], ['engineer', true],
+const plan = [['reverse', true], ['reverse', false], ['glitch', true], ['secret', true], ['detective', true], ['memory', true], ['robot', true], ['sound', true], ['tower', true], ['engineer', true],
   ['glitch', false], ['detective', false], ['secret', 'retry'], ['memory', false], ['robot', false], ['sound', false], ['tower', false], ['engineer', false]];
 const only = process.env.MI_ONLY ? process.env.MI_ONLY.split(',') : null;
 for (const [id, win] of plan.filter(([i]) => !only || only.includes(i))) {
