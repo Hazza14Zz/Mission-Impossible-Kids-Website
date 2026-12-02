@@ -20,7 +20,7 @@ export default function mount(root, ctx) {
   let S = newState(course), kb = {}, snaps = [], prevSnaps = [], inp = { fwd: 0, lat: 0 };
   let acc = 0, lastT = 0, frames = 0, fpsSum = 0, fpsN = 0, ending = null, endT = 0, lostSlots = [], neutralFor = 0, gateLock = false, confirmNeeded = {};
   const lines = Array.from({ length: 26 }, (_, i) => ({ x: Math.random(), y: Math.random(), l: 0.4 + Math.random() * 0.8 }));
-  const debug = { fps: 0, state: S, get phase() { return phase; }, get input() { return inp; }, frames: 0, ctrl };
+  const debug = { fps: 0, course, state: S, get phase() { return phase; }, get input() { return inp; }, frames: 0, ctrl };
   window.__dual = debug;
 
   // ------------------------------------------------------------ devices

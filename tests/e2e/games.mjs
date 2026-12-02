@@ -57,17 +57,18 @@ const drivers = {
     await page.locator('[data-m="read"]').click();
     for (let n = 0; n < 12; n++) {
       if (await page.locator('.resultscr').count()) return;
-      await page.locator('.ansbtn').first().waitFor({ timeout: 8000 }).catch(() => {});
-      if (await page.locator('.resultscr').count()) return;
-      const pick = await page.evaluate((w) => {
+      // wait for a fresh question (no feedback classes left from the previous one), then read + click atomically
+      const clicked = await page.evaluate(async (w) => {
+        const fresh = () => document.querySelector('.ansbtn') && !document.querySelector('.ansbtn.right, .ansbtn.wrong') && !document.querySelector('.gl-fb');
+        for (let i = 0; i < 80 && !fresh(); i++) await new Promise((r) => setTimeout(r, 50));
+        if (!fresh()) return false;
         const col = getComputedStyle(document.querySelector('.gl-word')).color;
         const btns = [...document.querySelectorAll('.ansbtn')];
         const good = btns.find((b) => getComputedStyle(b).backgroundColor === col) || btns[0];
-        const bad = btns.find((b) => b !== good);
-        return btns.indexOf(w ? good : bad);
+        (w ? good : btns.find((b) => b !== good)).click();
+        return true;
       }, win);
-      await page.locator('.ansbtn').nth(pick).click({ timeout: 3000 }).catch(() => {});
-      await sleep(900);
+      await sleep(clicked ? 400 : 200);
     }
   },
   async secret(win) {
@@ -130,7 +131,8 @@ drivers.tower = drivers.physical; drivers.engineer = drivers.physical;
 
 const plan = [['reverse', true], ['glitch', true], ['secret', true], ['detective', true], ['memory', true], ['robot', true], ['sound', true], ['tower', true], ['engineer', true],
   ['glitch', false], ['detective', false], ['secret', 'retry'], ['memory', false], ['robot', false], ['sound', false], ['tower', false], ['engineer', false]];
-for (const [id, win] of plan) {
+const only = process.env.MI_ONLY ? process.env.MI_ONLY.split(',') : null;
+for (const [id, win] of plan.filter(([i]) => !only || only.includes(i))) {
   const row = { game: id, lang, level, expect: win === false ? 'fail' : 'pass' };
   try {
     const agent = await fresh();

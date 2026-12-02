@@ -22,6 +22,8 @@ export async function setAgent(id) {
   if (!id) { S.agent = null; S.team = null; localStorage.removeItem('mi.agent'); localStorage.removeItem('mi.team'); emit('agent'); return null; }
   S.agent = await get('/api/agents/' + id);
   localStorage.setItem('mi.agent', id);
+  // a team belongs to its two members only: the next child must never inherit the previous child's partner
+  if (S.team && !S.team.members.includes(id)) { S.team = null; localStorage.removeItem('mi.team'); }
   emit('agent');
   return S.agent;
 }

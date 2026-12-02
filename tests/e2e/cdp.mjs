@@ -25,7 +25,7 @@ export async function attach(port, { errors = [] } = {}) {
     if (d.method === 'Log.entryAdded' && d.params.entry.level === 'error') errors.push('log: ' + d.params.entry.text + ' ' + (d.params.entry.url || ''));
   };
   const send = (method, params = {}) => new Promise((res, rej) => { const i = ++id; pending.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params })); });
-  await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable');
+  await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable'); await send('Log.clear'); errors.length = 0;
 
   const evalRaw = async (expression) => {
     const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true });
