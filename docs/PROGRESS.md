@@ -10,7 +10,7 @@ Follow-up user instructions after the first prompt:
 - Pure game logic (games/*), Dual Control deterministic simulation + solvability bot, inputmap (P1 speed only, P2 steering only).
 - Backend (Node http on 127.0.0.1:4173, node:sqlite): agents, sessions, teams, attempts (idempotent), audit, reports (offline PDF via local Chromium), Brevo adapter + mock mode + queue, admin stats, CSV, purge.
 - Frontend: all screens (attract, start, wheel, mission shell, 10 games, controllers, team, session, report, volunteer, admin, settings), strings AR/EN, app.css.
-- Tests: 48 unit/integration pass (`npm test`); static import/i18n test; Playwright game runner `tests/e2e/games.mjs` — AR easy: 17/17 pass, 0 browser errors. EN easy run was in progress.
+- Tests: 48 unit/integration pass (`npm test`); static import/i18n test; Playwright game runner `tests/e2e/games.mjs` — AR easy: 17/17 pass, 0 browser errors. EN easy: 17/17 pass, 0 browser errors.
 - START_EVENT.bat, README, volunteer guides AR/EN, BREVO_SETUP, PRIVACY, .env.example.
 
 ## Remaining
