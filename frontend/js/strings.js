@@ -8,7 +8,7 @@ export const STRINGS = {
   title_sub: s('العميل الصغير', 'Kids Edition'),
   slogan: s('هل أنت مستعد للمهمة؟', 'Are you ready for your mission?'),
   event_line: s('يوم الطفل العالمي · مركز حي المحمدية النموذجي · جدة · الخميس 3 ديسمبر 2026', "World Children's Day · Al-Muhammadiyah Model Neighborhood Center · Jeddah · Thursday 3 December 2026"),
-  nav_home: s('الشاشة الرئيسية', 'Home screen'), toggle_lang: s('تغيير اللغة', 'Change language'), volunteer: s('المتطوع', 'Volunteer'), fullscreen: s('ملء الشاشة', 'Fullscreen'),
+  nav_home: s('الشاشة الرئيسية', 'Home screen'), home_btn: s('الرئيسية', 'Home'), dc_press_a: s('اضغط زر A في أي يد تحكم للبدء', 'Press A on any controller to start'), nav_back: s('رجوع', 'Back'), toggle_lang: s('تغيير اللغة', 'Change language'), volunteer: s('المتطوع', 'Volunteer'), fullscreen: s('ملء الشاشة', 'Fullscreen'),
   test_mode: s('بيانات تجريبية', 'TEST DATA'), test_banner: s('هذه بيانات تجريبية وهمية وليست من الفعالية الحقيقية.', 'This is fictional test data, not from the real event.'),
   err_load: s('تعذّر تحميل الشاشة. أعد المحاولة.', 'Could not load this screen. Please try again.'),
   err_offline: s('لا يوجد اتصال بالخادم المحلي.', 'Cannot reach the local server.'),

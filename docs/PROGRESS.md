@@ -22,3 +22,10 @@ Follow-up user instructions after the first prompt:
 
 ## Honest limits
 - Real Brevo never called (mocked HTTP only). Physical controllers never tested (mocked Gamepad data only). Debug handle window.__game exists in game screens for tests.
+
+## 2026-12-02 (late) — fixes after user feedback "controller not working, Home missing"
+- Labelled Home + Back buttons in the top bar on every screen; Home in the in-game bar and on the result screen.
+- `frontend/js/padnav.js`: controller menu navigation everywhere (D-pad/stick = move focus, A/Start = press, B = back/close). Off while Dual Control is driving, on the controller-setup screen, and in games that read the pad themselves.
+- Dual Control auto-assigns connected pads (`pads.autoAssign`); a stale assignment falls back to keyboard instead of blocking; A/Start on any pad starts the race.
+- Backend static cache changed max-age=3600 -> no-cache (old JS was being served after updates).
+- Tests: tests/e2e/padnav_desktop.mjs 11/11 AR+EN, dual_desktop ar medium 19/19, unit 53/53. All pads SIMULATED via the native bridge; no physical controller tested.

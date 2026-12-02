@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-02T13:42:33.510Z",
+  "lang": "ar",
+  "level": "medium",
+  "rows": [
+    {
+      "name": "setup screen shows both controllers assigned",
+      "ok": true
+    },
+    {
+      "name": "countdown then running",
+      "ok": true
+    },
+    {
+      "name": "autopilot over native pads finished the medium course",
+      "ok": true,
+      "status": "won",
+      "cause": "finish",
+      "t": 33.054166666666006,
+      "fps": 60,
+      "realSeconds": 33
+    },
+    {
+      "name": "success screen shown",
+      "ok": true,
+      "kind": "resultscr win"
+    },
+    {
+      "name": "attempt recorded as pass, team-linked",
+      "ok": true,
+      "n": 1,
+      "status": "pass",
+      "team": true
+    },
+    {
+      "name": "partner agent sees the SAME shared team attempt",
+      "ok": true,
+      "partner": "AGENT-0006",
+      "same": true
+    },
+    {
+      "name": "team result is counted once in event statistics",
+      "ok": true,
+      "teamAttempts": 1,
+      "dual": {
+        "attempts": 1,
+        "passed": 1,
+        "failed": 0
+      }
+    },
+    {
+      "name": "driving straight without steering loses (cooperation required)",
+      "ok": true,
+      "cause": "collision"
+    },
+    {
+      "name": "funny failure screen shown (not a dead end)",
+      "ok": true,
+      "tryKind": "resultscr try"
+    },
+    {
+      "name": "immediate retry button present",
+      "ok": true
+    },
+    {
+      "name": "disconnect pauses the game (never a failure)",
+      "ok": true
+    },
+    {
+      "name": "vehicle does not move while paused",
+      "ok": true,
+      "yPaused": 0,
+      "yLater": 0
+    },
+    {
+      "name": "state is still \"running\" in the simulation (not lost)",
+      "ok": true
+    },
+    {
+      "name": "reconnected pads alone do not resume (button press required)",
+      "ok": true
+    },
+    {
+      "name": "after button press + neutral sticks the game resumes via countdown",
+      "ok": true
+    },
+    {
+      "name": "progress preserved across the pause",
+      "ok": true,
+      "yPaused": 0,
+      "yR": 0
+    },
+    {
+      "name": "P1 horizontal stick and P2 vertical stick are ignored",
+      "ok": true,
+      "fwd": 0,
+      "lat": 0
+    },
+    {
+      "name": "P1 vertical drives speed, P2 horizontal drives steering",
+      "ok": true,
+      "fwd": 1,
+      "lat": 1
+    },
+    {
+      "name": "stick drift inside the dead zone is ignored",
+      "ok": true,
+      "fwd": 0,
+      "lat": 0
+    }
+  ],
+  "browserErrors": []
+}

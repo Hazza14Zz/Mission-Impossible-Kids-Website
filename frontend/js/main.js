@@ -4,6 +4,7 @@ import { S, loadState, restoreAgent, bus, summary, difficulty } from './state.js
 import { api, post } from './api.js';
 import { modal, requireVolunteer, toast } from './ui.js';
 import { sfx } from './audio.js';
+import { startPadNav } from './padnav.js';
 
 initLang();
 const app = $('#app'), top = $('#topbar');
@@ -29,6 +30,15 @@ export async function go(path) {
   if (location.hash === target) return render(); // same route: re-render
   location.hash = target; return true;
 }
+// Back = the screen you came from (falls back to a sensible parent).
+const hist = [];
+const PARENT = { start: '', wheel: '', mission: 'wheel', team: 'wheel', session: 'wheel', report: 'session', volunteer: '', admin: 'volunteer', settings: 'volunteer', controllers: 'volunteer' };
+function goBack() {
+  const here = location.hash.replace(/^#\/?/, '');
+  while (hist.length && hist[hist.length - 1] === here) hist.pop();
+  const prev = hist.pop();
+  return go(prev != null ? prev : (PARENT[parse().name] ?? ''));
+}
 window.go = go;
 
 function parse() {
@@ -40,6 +50,9 @@ let renderToken = 0;
 async function render() {
   const token = ++renderToken;
   const { name, params } = parse();
+  const here = location.hash.replace(/^#\/?/, '');
+  if (hist[hist.length - 1] !== here) hist.push(here);
+  if (hist.length > 30) hist.shift();
   if (current) { try { current.dispose && current.dispose(); } catch (e) { console.error(e); } current = null; }
   routeSc && routeSc.dispose();
   routeSc = scope();
@@ -67,6 +80,8 @@ function renderTop() {
     <button class="brand" data-act="home" ${A('aria-label', 'nav_home')}><img src="/assets/images/logo_wheel_mark.svg" alt=""><b>${T('brand_short')}</b></button>
     <div class="agentbar">${a ? `<span class="agent-chip" dir="ltr">${a.id}</span><span class="dots" ${target ? '' : 'hidden'} aria-label="${sum.attemptedUnique}/${target}">${dots}</span>${target == null ? `<span class="chip">${T('free_mode')}</span>` : ''}<span class="chip lvl-${difficulty()}">${T('diff_' + difficulty())}</span>` : ''}</div>
     <div class="tools">
+      ${name ? `<button class="tbtn navbtn" data-act="back">${getLang() === 'ar' ? '→' : '←'} <b>${T('nav_back')}</b></button>
+      <button class="tbtn navbtn home" data-act="home">🏠 <b>${T('home_btn')}</b></button>` : ''}
       ${S.test ? `<span class="testflag">${T('test_mode')}</span>` : ''}
       <button class="tbtn" data-act="lang" ${A('aria-label', 'toggle_lang')}><b>${getLang() === 'ar' ? 'EN' : 'عربي'}</b></button>
       <button class="tbtn" data-act="vol" ${A('aria-label', 'volunteer')}>⚙</button>
@@ -78,6 +93,7 @@ top.addEventListener('click', async (e) => {
   sfx.click();
   if (b.dataset.act === 'lang') toggleLang();
   if (b.dataset.act === 'home') go('');
+  if (b.dataset.act === 'back') goBack();
   if (b.dataset.act === 'vol') { if (await requireVolunteer()) go('volunteer'); }
   if (b.dataset.act === 'fs') toggleFs();
 });
@@ -114,4 +130,5 @@ async function recoverInterrupted() {
   } catch (e) { console.error(e); }
   if (S.settings.fullscreen === false) { /* volunteer opted out of fullscreen prompts */ }
   render();
+  startPadNav();
 })();

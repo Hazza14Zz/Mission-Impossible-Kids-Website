@@ -96,6 +96,7 @@ export default function mission(root, { params, sc, go }) {
     root.innerHTML = `
     <section class="playscr" style="--c:${m.color}">
       <div class="gamebar">
+        <button class="btn small yellow" data-g="home">🏠 ${T('home_btn')}</button>
         <button class="btn small ghost-dark" data-g="exit">${T('exit')}</button>
         <button class="btn small ghost-dark" data-g="restart">${T('restart')}</button>
         <button class="btn small ghost-dark" data-g="pause" id="pausebtn">${T('pause')}</button>
@@ -127,6 +128,7 @@ export default function mission(root, { params, sc, go }) {
     if (g === 'pause') pause();
     if (g === 'resume') resume();
     if (g === 'restart') { if (!finished) { gameSc.dispose(); endAttempt(); play(); } }
+    if (g === 'home') { if (!finished) pause(); if (await confirmExit()) { exiting = true; if (!finished) { started() ? await finish({ status: 'cancelled', verification: 'cancelled', stats: {} }, true) : discard(); } go(''); } else resume(); }
     if (g === 'exit') { if (!finished) pause(); if (await confirmExit()) { exiting = true; if (!finished) { started() ? await finish({ status: 'cancelled', verification: 'cancelled', stats: {} }, true) : discard(); } go('wheel'); } else resume(); }
   });
   // pause automatically when the window loses focus (a child alt-tabbing, a popup, a controller dialog)
@@ -175,6 +177,7 @@ export default function mission(root, { params, sc, go }) {
           ${r.status === 'pass' || r.status === 'fail' ? `<button class="btn yellow xl" data-r="retry">${T('try_again')}</button>` : ''}
           <button class="btn blue xl" data-r="next">${T('next_mission')}</button>
           <button class="btn ${reached ? 'green' : 'ghost-dark'} xl" data-r="report">${T('finish_report')}</button>
+          <button class="btn ghost-dark xl" data-r="home">🏠 ${T('home_btn')}</button>
         </div>
       </div>
     </section>`;
@@ -186,6 +189,7 @@ export default function mission(root, { params, sc, go }) {
     if (a === 'retry') play();
     if (a === 'next') go('wheel');
     if (a === 'report') go('session');
+    if (a === 'home') go('');
   });
 
   brief();

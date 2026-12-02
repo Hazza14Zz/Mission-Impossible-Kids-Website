@@ -1,11 +1,13 @@
 // Helpers shared by game screens.
 import { t } from './i18n.js';
 import { fmtTime } from './util.js';
+import { padOwners } from './padnav.js';
 export { fmtTime };
 
 // Edge-triggered directional input from any connected gamepad (d-pad or left stick), with slow repeat.
 export function padNav(sc, onDir, { repeatMs = 220, threshold = 0.6 } = {}) {
   let held = null, since = 0;
+  padOwners.n++; sc.onDispose(() => { padOwners.n--; });
   return sc.raf((now) => {
     const pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
     let dir = null;

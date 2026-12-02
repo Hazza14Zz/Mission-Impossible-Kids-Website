@@ -3,7 +3,7 @@
 import { T, t } from '/js/i18n.js';
 import { sfx } from '/js/audio.js';
 import { icon } from '/js/icons.js';
-import { loadCtrl, saveCtrl, readPads, resolve, readopt, shortId } from '/js/pads.js';
+import { loadCtrl, saveCtrl, readPads, resolve, readopt, shortId, autoAssign } from '/js/pads.js';
 import { mapInputs, newlyPressed, applyDeadzone } from '/games/dual/inputmap.js';
 import { newState, step, DT, W, VEH, PHYS, rectOf, gateOn, gateWarn, avoided, progress, CATCH_DIST } from '/games/dual/logic.js';
 import { courseFor } from '/games/dual/courses.js';
@@ -76,6 +76,7 @@ export default function mount(root, ctx) {
       <div class="devcard p2"><b>${T('dc_p2')}</b><span>${T('dc_p2_role')}</span><em>${devLabel('p2')}</em></div></div>
       ${miss.length ? `<p class="warn">${T('dc_missing')}</p>` : ''}
       <p class="hint">${T('dc_together')}</p>
+      <p class="hint padhint">🎮 ${T('dc_press_a')}</p>
       <div class="row"><button class="btn yellow xl" id="dgo">${T('start')}</button><button class="btn ghost" id="dctl">${T('controller_setup')}</button></div></div>`);
     el('#dgo').onclick = begin; el('#dctl').onclick = () => ctx.go('controllers/dual');
   }
@@ -127,6 +128,12 @@ export default function mount(root, ctx) {
     frames++; debug.frames = frames;
     if (dtReal > 0) { fpsSum += 1 / dtReal; fpsN++; debug.fps = Math.round(fpsSum / fpsN); if (fpsN > 240) { fpsSum = fpsSum / fpsN * 60; fpsN = 60; } }
     const { p1, p2 } = poll();
+    if (phase === 'setup') {
+      if (autoAssign(ctrl, snaps)) { saveCtrl(ctrl); setup(); }
+      // any pad: A or Start begins the run
+      const hit = snaps.some((p, i) => p && [0, 9].some((b) => p.buttons[b]?.pressed && !prevSnaps[i]?.buttons?.[b]?.pressed));
+      if (hit) begin();
+    }
     if (phase === 'running' || phase === 'disconnected') checkDisc();
     if (clock.paused && phase === 'running') { render(now); return; }
     if (phase === 'running') {

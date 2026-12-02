@@ -28,3 +28,17 @@ export function readopt(ctrl, snaps) {
   }
   return changed;
 }
+
+// Before a run: any slot without a LIVE pad takes the next connected pad nobody uses; a slot whose pad is gone and
+// cannot be replaced falls back to the keyboard, so the game never blocks on a stale assignment from earlier.
+export function autoAssign(ctrl, snaps) {
+  let changed = false;
+  const taken = () => ['p1', 'p2'].map((k) => resolve(snaps, ctrl[k])).filter(Boolean).map((p) => p.index);
+  for (const k of ['p1', 'p2']) {
+    if (resolve(snaps, ctrl[k])) continue;
+    const free = snaps.filter(Boolean).find((p) => !taken().includes(p.index));
+    if (free) { ctrl[k] = { index: free.index, id: free.id }; changed = true; }
+    else if (ctrl[k]) { ctrl[k] = null; changed = true; }
+  }
+  return changed;
+}

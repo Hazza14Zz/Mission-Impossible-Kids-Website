@@ -1,0 +1,72 @@
+{
+  "at": "2026-12-02T13:41:16.754Z",
+  "note": "simulated pads via native bridge",
+  "lang": "en",
+  "rows": [
+    {
+      "name": "A on the home screen focuses then presses the main button",
+      "ok": true,
+      "focused": "start",
+      "hash": "#/wheel"
+    },
+    {
+      "name": "labelled Home and Back buttons in the top bar",
+      "ok": true
+    },
+    {
+      "name": "D-pad moves the focus",
+      "ok": true,
+      "a": "spin",
+      "b": "direct",
+      "c": "lang"
+    },
+    {
+      "name": "B goes back a screen",
+      "ok": true,
+      "before": "#/wheel",
+      "after": "#/"
+    },
+    {
+      "name": "in-game Home button present",
+      "ok": true
+    },
+    {
+      "name": "Home from a game returns to the home screen",
+      "ok": true,
+      "hash": "#/"
+    },
+    {
+      "name": "two connected pads are auto-assigned (no setup screen needed)",
+      "ok": true,
+      "p1": {
+        "index": 0,
+        "id": "Xbox Controller (XInput STANDARD GAMEPAD) [native]"
+      },
+      "p2": {
+        "index": 1,
+        "id": "Xbox Controller (XInput STANDARD GAMEPAD) [native]"
+      },
+      "deadzone": 0.2
+    },
+    {
+      "name": "no \"controller missing\" warning",
+      "ok": true
+    },
+    {
+      "name": "pressing A on a pad starts Dual Control",
+      "ok": true,
+      "ph": "countdown"
+    },
+    {
+      "name": "auto-assigned pads drive the car (P1 speed, P2 steer)",
+      "ok": true,
+      "fwd": 1,
+      "lat": 1
+    },
+    {
+      "name": "menu navigation is off while driving",
+      "ok": true
+    }
+  ],
+  "browserErrors": []
+}

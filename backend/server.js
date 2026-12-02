@@ -255,7 +255,7 @@ function serveStatic(req, res, url) {
   if (!fs.existsSync(norm) || !fs.statSync(norm).isFile()) return send(res, 404, 'Not found');
   const ext = path.extname(norm).toLowerCase();
   if (!MIME[ext]) return send(res, 403, 'Forbidden');
-  return send(res, 200, fs.readFileSync(norm), { 'Content-Type': MIME[ext], 'Cache-Control': ext === '.html' ? 'no-store' : 'max-age=3600' });
+  return send(res, 200, fs.readFileSync(norm), { 'Content-Type': MIME[ext], 'Cache-Control': ext === '.html' ? 'no-store' : 'no-cache' });
 }
 
 export const server = http.createServer(async (req, res) => {

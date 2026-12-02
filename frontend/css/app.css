@@ -403,3 +403,11 @@ fieldset{border:.15rem solid var(--rule);border-radius:1rem;padding:.6rem .9rem;
 fieldset label{display:grid;gap:.15rem;font-weight:700;font-size:.98rem}fieldset .chk{display:flex;font-weight:400}
 .trio{display:flex;gap:.4rem}
 .dots .on{background:var(--green)}
+
+/* labelled navigation buttons + controller focus */
+.tbtn.navbtn{display:inline-flex;align-items:center;gap:.45rem;font-size:1.15rem;padding:0 1.1rem}
+.tbtn.navbtn.home{background:var(--yellow);color:var(--navy3);border-color:var(--yellow)}
+.tbtn.navbtn.home:hover{filter:brightness(1.08)}
+.padmode :focus{outline:.35rem solid var(--yellow)!important;outline-offset:.25rem;box-shadow:0 0 0 .7rem rgba(255,213,0,.28)!important}
+.dsetup .btn.ghost{color:var(--navy3);border-color:var(--navy3);background:#fff}
+.dsetup .padhint{font-weight:700;color:var(--navy3)}
