@@ -1,0 +1,18 @@
+PASS {"game":"reverse","lang":"en","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":3228,"ok":true}
+PASS {"game":"glitch","lang":"en","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":3059,"ok":true}
+PASS {"game":"secret","lang":"en","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":677,"ok":true}
+PASS {"game":"detective","lang":"en","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":2421,"ok":true}
+PASS {"game":"memory","lang":"en","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":39988,"ok":true}
+PASS {"game":"robot","lang":"en","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":8950,"ok":true}
+PASS {"game":"sound","lang":"en","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":11179,"ok":true}
+PASS {"game":"tower","lang":"en","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"volunteer","ms":1055,"ok":true}
+PASS {"game":"engineer","lang":"en","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"volunteer","ms":583,"ok":true}
+PASS {"game":"glitch","lang":"en","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"auto","ms":3084,"ok":true}
+PASS {"game":"detective","lang":"en","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"auto","ms":2410,"ok":true}
+PASS {"game":"secret","lang":"en","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":2013,"ok":true,"wrong_tries":2}
+PASS {"game":"memory","lang":"en","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"auto","ms":39861,"ok":true}
+PASS {"game":"robot","lang":"en","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"auto","ms":14180,"ok":true}
+PASS {"game":"sound","lang":"en","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"auto","ms":11158,"ok":true}
+PASS {"game":"tower","lang":"en","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"volunteer","ms":448,"ok":true}
+PASS {"game":"engineer","lang":"en","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"volunteer","ms":580,"ok":true}
+browser errors: 0

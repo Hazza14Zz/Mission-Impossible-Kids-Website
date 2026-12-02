@@ -1,0 +1,22 @@
+PASS {"game":"reverse","lang":"ar","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":3323,"ok":true}
+PASS {"game":"glitch","lang":"ar","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":2957,"ok":true}
+PASS {"game":"secret","lang":"ar","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":659,"ok":true}
+PASS {"game":"detective","lang":"ar","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":2341,"ok":true}
+PASS {"game":"memory","lang":"ar","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":39367,"ok":true}
+PASS {"game":"robot","lang":"ar","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":8735,"ok":true}
+PASS {"game":"sound","lang":"ar","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":11054,"ok":true}
+FAIL {"game":"tower","lang":"ar","level":"easy","expect":"pass","screen":null,"recorded":null,"verification":null,"ms":null}
+FAIL {"game":"engineer","lang":"ar","level":"easy","expect":"pass","screen":null,"recorded":null,"verification":null,"ms":null}
+PASS {"game":"glitch","lang":"ar","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"auto","ms":2916,"ok":true}
+PASS {"game":"detective","lang":"ar","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"auto","ms":2308,"ok":true}
+PASS {"game":"secret","lang":"ar","level":"easy","expect":"pass","screen":"win","recorded":"pass","verification":"auto","ms":1848,"ok":true,"wrong_tries":2}
+PASS {"game":"memory","lang":"ar","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"auto","ms":39333,"ok":true}
+PASS {"game":"robot","lang":"ar","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"auto","ms":13930,"ok":true}
+PASS {"game":"sound","lang":"ar","level":"easy","expect":"fail","screen":"try","recorded":"fail","verification":"auto","ms":11080,"ok":true}
+FAIL {"game":"tower","lang":"ar","level":"easy","expect":"fail","screen":null,"recorded":null,"verification":null,"ms":null}
+FAIL {"game":"engineer","lang":"ar","level":"easy","expect":"fail","screen":null,"recorded":null,"verification":null,"ms":null}
+browser errors: 4
+   log: Failed to load resource: the server responded with a status of 403 (Forbidden) http://127.0.0.1:4173/api/auth
+   log: Failed to load resource: the server responded with a status of 403 (Forbidden) http://127.0.0.1:4173/api/auth
+   log: Failed to load resource: the server responded with a status of 403 (Forbidden) http://127.0.0.1:4173/api/auth
+   log: Failed to load resource: the server responded with a status of 403 (Forbidden) http://127.0.0.1:4173/api/auth
