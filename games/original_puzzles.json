@@ -1,0 +1,152 @@
+{
+  "_note": "Puzzle data shared by the proposals, the printables and the automated tests. Every cipher stores only its key and the plain answer; the encrypted sequence is computed by the build and decoded back by Source/tests/test_puzzles.py.",
+  "alphabets": {
+    "en": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"],
+    "ar": ["ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي"]
+  },
+  "ciphers": {
+    "en": [
+      {"id": "EN-S", "method": "shapes", "level": 1, "ages": "5–7",
+       "key": {"S": "circle", "T": "triangle", "A": "square", "R": "star", "U": "heart", "N": "diamond", "E": "moon", "O": "cloud"},
+       "messages": [{"id": "EN-S1", "answer": "STAR"}, {"id": "EN-S2", "answer": "SUN"}]},
+      {"id": "EN-Y", "method": "symbols", "level": 2, "ages": "7–9",
+       "key": {"H": "rocket", "E": "key", "R": "eye", "O": "bulb", "M": "flag", "N": "lock", "A": "robot", "S": "magnifier"},
+       "messages": [{"id": "EN-Y1", "answer": "HERO"}, {"id": "EN-Y2", "answer": "MOON"}]},
+      {"id": "EN-N", "method": "numbers", "level": 2, "ages": "7–9",
+       "key": "alphabet-index",
+       "messages": [{"id": "EN-N1", "answer": "PEACE"}, {"id": "EN-N2", "answer": "TEAM"}]},
+      {"id": "EN-L", "method": "shift", "level": 3, "ages": "9–12", "shift": 1,
+       "key": "alphabet-shift",
+       "messages": [{"id": "EN-L1", "answer": "DREAM"}, {"id": "EN-L2", "answer": "LIGHT"}]}
+    ],
+    "ar": [
+      {"id": "AR-S", "method": "shapes", "level": 1, "ages": "5–7",
+       "key": {"ن": "triangle", "ج": "heart", "م": "circle", "ش": "diamond", "س": "square", "ب": "moon", "ر": "cloud", "ل": "star"},
+       "messages": [{"id": "AR-S1", "answer": "نجم"}, {"id": "AR-S2", "answer": "شمس"}]},
+      {"id": "AR-Y", "method": "symbols", "level": 2, "ages": "7–9",
+       "key": {"ب": "lock", "ط": "rocket", "ل": "key", "ق": "eye", "م": "bulb", "ر": "flag", "ن": "robot", "س": "magnifier"},
+       "messages": [{"id": "AR-Y1", "answer": "بطل"}, {"id": "AR-Y2", "answer": "قمر"}]},
+      {"id": "AR-N", "method": "numbers", "level": 2, "ages": "7–9",
+       "key": "alphabet-index",
+       "messages": [{"id": "AR-N1", "answer": "سلام"}, {"id": "AR-N2", "answer": "فريق"}]},
+      {"id": "AR-L", "method": "shift", "level": 3, "ages": "9–12", "shift": 1,
+       "key": "alphabet-shift",
+       "messages": [{"id": "AR-L1", "answer": "حلم"}, {"id": "AR-L2", "answer": "نور"}]}
+    ]
+  },
+  "cipher_meaning": {
+    "STAR": "نجم", "SUN": "شمس", "HERO": "بطل", "MOON": "قمر", "PEACE": "سلام", "TEAM": "فريق", "DREAM": "حلم", "LIGHT": "نور"
+  },
+  "method_names": {
+    "shapes": {"en": "Shapes code", "ar": "شيفرة الأشكال"},
+    "symbols": {"en": "Symbols code", "ar": "شيفرة الرموز"},
+    "numbers": {"en": "Numbers code", "ar": "شيفرة الأرقام"},
+    "shift": {"en": "Letter-shift code", "ar": "شيفرة إزاحة الحروف"}
+  },
+  "method_rules": {
+    "shapes": {"en": "Find each shape in the key and write its letter.", "ar": "ابحث عن كل شكل في المفتاح واكتب الحرف المقابل له."},
+    "symbols": {"en": "Find each symbol in the key and write its letter.", "ar": "ابحث عن كل رمز في المفتاح واكتب الحرف المقابل له."},
+    "numbers": {"en": "Each number is a letter's place in the alphabet: A = 1, B = 2 … Z = 26.", "ar": "كل رقم هو ترتيب الحرف في الحروف الهجائية: ا = 1، ب = 2 … ي = 28."},
+    "shift": {"en": "Every letter was swapped for the NEXT letter of the alphabet. Write the letter that comes just BEFORE each one.", "ar": "استُبدل كل حرف بالحرف الذي يليه في الترتيب الهجائي؛ فاكتب الحرف الذي يسبق كل حرف مباشرة."}
+  },
+  "shape_names": {
+    "circle": {"en": "circle", "ar": "دائرة"}, "triangle": {"en": "triangle", "ar": "مثلث"}, "square": {"en": "square", "ar": "مربع"},
+    "star": {"en": "star", "ar": "نجمة"}, "heart": {"en": "heart", "ar": "قلب"}, "diamond": {"en": "diamond", "ar": "معيّن"},
+    "moon": {"en": "crescent", "ar": "هلال"}, "cloud": {"en": "cloud", "ar": "غيمة"},
+    "rocket": {"en": "rocket", "ar": "صاروخ"}, "key": {"en": "key", "ar": "مفتاح"}, "eye": {"en": "eye", "ar": "عين"},
+    "bulb": {"en": "light bulb", "ar": "مصباح"}, "flag": {"en": "flag", "ar": "علم"}, "lock": {"en": "padlock", "ar": "قفل"},
+    "robot": {"en": "robot", "ar": "روبوت"}, "magnifier": {"en": "magnifier", "ar": "عدسة مكبّرة"}
+  },
+
+  "robot": {
+    "grid": [5, 5],
+    "_coords": "x grows to the right (0-4), y grows downwards (0-4). Headings: N = towards the top of the printed grid.",
+    "commands": {
+      "F": {"en": "Forward", "ar": "تقدّم"},
+      "L": {"en": "Turn left", "ar": "انعطف يسارًا"},
+      "R": {"en": "Turn right", "ar": "انعطف يمينًا"},
+      "S": {"en": "Stop", "ar": "توقّف"}
+    },
+    "routes": [
+      {"id": "R1", "level": {"en": "Easy", "ar": "سهل"}, "start": [1, 4], "facing": "N", "goal": [2, 2], "obstacles": [],
+       "program": ["F", "F", "R", "F", "S"]},
+      {"id": "R2", "level": {"en": "Medium", "ar": "متوسط"}, "start": [0, 4], "facing": "E", "goal": [3, 2], "obstacles": [[1, 4], [1, 3], [2, 1]],
+       "program": ["L", "F", "F", "R", "F", "F", "F", "S"]},
+      {"id": "R3", "level": {"en": "Challenge", "ar": "تحدٍّ"}, "start": [2, 4], "facing": "N", "goal": [2, 0], "obstacles": [[2, 2], [3, 1], [1, 0]],
+       "program": ["F", "L", "F", "R", "F", "F", "R", "F", "L", "F", "S"]}
+    ]
+  },
+
+  "glitch": {
+    "inks": {
+      "red": {"hex": "#DC2626", "en": "RED", "ar": "أحمر", "answer_en": "red", "answer_ar": "أحمر"},
+      "blue": {"hex": "#2563EB", "en": "BLUE", "ar": "أزرق", "answer_en": "blue", "answer_ar": "أزرق"},
+      "green": {"hex": "#16A34A", "en": "GREEN", "ar": "أخضر", "answer_en": "green", "answer_ar": "أخضر"},
+      "purple": {"hex": "#7C3AED", "en": "PURPLE", "ar": "بنفسجي", "answer_en": "purple", "answer_ar": "بنفسجي"}
+    },
+    "warmup": [["red", "red"], ["blue", "blue"]],
+    "challenge": [
+      ["red", "blue"], ["green", "purple"], ["blue", "red"], ["purple", "green"],
+      ["red", "green"], ["blue", "purple"], ["green", "red"], ["purple", "blue"],
+      ["red", "purple"], ["green", "blue"], ["blue", "green"], ["purple", "red"]
+    ],
+    "_pairs": "[word, ink]. All twelve word/ink combinations where the word differs from the ink appear exactly once.",
+    "match_shapes": ["star", "circle", "triangle", "square"]
+  },
+
+  "memory_sets": [
+    {"id": "A", "label": {"en": "Set A — easy", "ar": "المجموعة (أ) — سهلة"},
+     "objects": [
+       {"en": "plastic cup", "ar": "كوب بلاستيكي"}, {"en": "ball", "ar": "كرة"}, {"en": "book", "ar": "كتاب"},
+       {"en": "toy car", "ar": "سيارة لعبة"}, {"en": "plastic spoon", "ar": "ملعقة بلاستيكية"}, {"en": "sponge", "ar": "إسفنجة"}],
+     "rounds": [["toy car"], ["sponge"], ["ball"]]},
+    {"id": "B", "label": {"en": "Set B — medium", "ar": "المجموعة (ب) — متوسطة"},
+     "objects": [
+       {"en": "empty plastic bottle", "ar": "قارورة بلاستيكية فارغة"}, {"en": "cap", "ar": "قبعة"}, {"en": "pencil case", "ar": "مقلمة"},
+       {"en": "large building block", "ar": "مكعّب بناء كبير"}, {"en": "wooden spoon", "ar": "ملعقة خشبية"}, {"en": "notebook", "ar": "دفتر"},
+       {"en": "plastic sunglasses", "ar": "نظارة شمسية بلاستيكية"}],
+     "rounds": [["pencil case"], ["large building block"], ["cap"]]},
+    {"id": "C", "label": {"en": "Set C — challenge", "ar": "المجموعة (ج) — تحدٍّ"},
+     "objects": [
+       {"en": "soft toy", "ar": "دمية قماشية"}, {"en": "plastic plate", "ar": "طبق بلاستيكي"}, {"en": "large roll of tape", "ar": "لفّة شريط لاصق كبيرة"},
+       {"en": "glove", "ar": "قفاز"}, {"en": "large paintbrush", "ar": "فرشاة رسم كبيرة"}, {"en": "plastic bowl", "ar": "وعاء بلاستيكي"},
+       {"en": "scarf", "ar": "وشاح"}, {"en": "wooden ruler", "ar": "مسطرة خشبية"}],
+     "rounds": [["glove"], ["wooden ruler"], ["large roll of tape", "scarf"]]}
+  ],
+
+  "ai_detective": [
+    {"id": "AI-1", "file": "ai01_bicycle.png", "title": {"en": "The bicycle", "ar": "الدراجة"},
+     "mistake": {"en": "It has three pedals. A real bicycle has two, one on each side.", "ar": "لها ثلاث دوّاسات، بينما للدراجة الحقيقية دوّاستان، واحدة في كل جانب."},
+     "hint": {"en": "Look at the pedals.", "ar": "انظر إلى الدوّاسات."}},
+    {"id": "AI-2", "file": "ai02_cat.png", "title": {"en": "The cat", "ar": "القطة"},
+     "mistake": {"en": "It has five legs. Cats have four.", "ar": "لها خمس أرجل، والقطط لها أربع."},
+     "hint": {"en": "Count the legs.", "ar": "عُدّ الأرجل."}},
+    {"id": "AI-3", "file": "ai03_clock.png", "title": {"en": "The clock", "ar": "الساعة"},
+     "mistake": {"en": "The top number is 13. A clock only goes up to 12.", "ar": "الرقم في الأعلى 13، والساعة تنتهي عند 12."},
+     "hint": {"en": "Read the numbers around the clock.", "ar": "اقرأ الأرقام حول الساعة."}},
+    {"id": "AI-4", "file": "ai04_chair.png", "title": {"en": "The chair", "ar": "الكرسي"},
+     "mistake": {"en": "It has five legs. A normal chair like this has four.", "ar": "له خمس أرجل، والكرسي العادي مثله له أربع."},
+     "hint": {"en": "Count the chair legs.", "ar": "عُدّ أرجل الكرسي."}},
+    {"id": "AI-5", "file": "ai05_shadows.png", "title": {"en": "The shadows", "ar": "الظلال"},
+     "mistake": {"en": "The shadows point in opposite directions, but there is only one sun. All shadows should point away from the sun.", "ar": "الظلّان باتجاهين متعاكسين مع أن الشمس واحدة؛ والصحيح أن تتجه الظلال كلها بعيدًا عن الشمس."},
+     "hint": {"en": "Where is the sun? Where do the shadows go?", "ar": "أين الشمس؟ وإلى أين تتجه الظلال؟"}},
+    {"id": "AI-6", "file": "ai06_camel.png", "title": {"en": "The camel", "ar": "الجمل"},
+     "mistake": {"en": "It has three humps. Arabian camels have one hump.", "ar": "له ثلاثة أسنمة، والجمل العربي له سنام واحد."},
+     "hint": {"en": "Look at the camel's back.", "ar": "انظر إلى ظهر الجمل."}}
+  ],
+
+  "sound_objects": [
+    {"id": "paper", "en": "crumpling paper", "ar": "تجعيد ورقة"},
+    {"id": "keys", "en": "shaking keys", "ar": "خشخشة مفاتيح"},
+    {"id": "cup", "en": "tapping a cup", "ar": "النقر على كوب"},
+    {"id": "zip", "en": "opening a zip", "ar": "فتح سحّاب"},
+    {"id": "book", "en": "turning book pages", "ar": "تقليب صفحات كتاب"}
+  ],
+
+  "tracing": [
+    {"id": "circle", "en": "Circle", "ar": "دائرة", "level": {"en": "Easier", "ar": "أسهل"}},
+    {"id": "heart", "en": "Heart", "ar": "قلب", "level": {"en": "Medium", "ar": "متوسط"}},
+    {"id": "star", "en": "Star", "ar": "نجمة", "level": {"en": "Harder", "ar": "أصعب"}},
+    {"id": "maze", "en": "Simple maze", "ar": "متاهة بسيطة", "level": {"en": "Challenge", "ar": "تحدٍّ"}}
+  ]
+}

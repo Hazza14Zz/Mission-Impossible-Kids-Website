@@ -1,0 +1,14 @@
+{
+  "name": "mission-impossible-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mission Impossible - Kids Edition: local event game site",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "seed-test": "node tests/seed_test_data.mjs"
+  },
+  "dependencies": { "playwright-core": "1.56.1" }
+}

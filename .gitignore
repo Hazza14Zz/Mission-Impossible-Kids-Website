@@ -1,0 +1,12 @@
+node_modules/
+.env
+data/
+*.db
+*.db-shm
+*.db-wal
+*.log
+database/
+production/
+reports/
+QA/screenshots/dev_*
+QA/screenshots/ERR_*

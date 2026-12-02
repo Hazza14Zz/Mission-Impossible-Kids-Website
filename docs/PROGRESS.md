@@ -1,0 +1,24 @@
+# Progress / handoff (update at every commit)
+
+Event: World Children's Day, Thu 3 Dec 2026, Jeddah. Full spec: docs/ORIGINAL_PROMPT.md.
+Follow-up user instructions after the first prompt:
+1. "I give you all permissions to use any skill."
+2. Build it as a computer app; if too deep, a web app is fine but it MUST be offline (saved in the global CLAUDE.md). Decision: web app + START_EVENT.bat standalone window.
+3. Commit/push everything to a new public GitHub repo (account h) after each prompt, using a branch; record this workflow in CLAUDE.md; include the original prompt and progress here.
+
+## Done
+- Pure game logic (games/*), Dual Control deterministic simulation + solvability bot, inputmap (P1 speed only, P2 steering only).
+- Backend (Node http on 127.0.0.1:4173, node:sqlite): agents, sessions, teams, attempts (idempotent), audit, reports (offline PDF via local Chromium), Brevo adapter + mock mode + queue, admin stats, CSV, purge.
+- Frontend: all screens (attract, start, wheel, mission shell, 10 games, controllers, team, session, report, volunteer, admin, settings), strings AR/EN, app.css.
+- Tests: 48 unit/integration pass (`npm test`); static import/i18n test; Playwright game runner `tests/e2e/games.mjs` — AR easy: 17/17 pass, 0 browser errors. EN easy run was in progress.
+- START_EVENT.bat, README, volunteer guides AR/EN, BREVO_SETUP, PRIVACY, .env.example.
+
+## Remaining
+- Run e2e for EN and medium/hard (use a throw-away DATA_DIR; clean data/ before the event).
+- Dual Control browser tests with mocked navigator.getGamepads (separation, disconnect pause, reconnect, keyboard fallback); wheel alignment; language switch mid-game; refresh persistence; duplicate submit; offline report; email mock flow; FPS measurement.
+- tests/seed_test_data.mjs; screenshots AR/EN at 1280x720, 1366x768, 1920x1080, 1920x1200 and visual inspection; PDF pages at 200 DPI.
+- Docs: DESIGN_SYSTEM.md, QUALITY_ASSURANCE.md. Optional independent review (ClaudeX/Codex) if available.
+- Final answer in the format required by the original prompt.
+
+## Honest limits
+- Real Brevo never called (mocked HTTP only). Physical controllers never tested (mocked Gamepad data only). Debug handle window.__game exists in game screens for tests.
