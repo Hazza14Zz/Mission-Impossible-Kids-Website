@@ -86,7 +86,7 @@ export const STRINGS = {
   m_sound_s1: s('المتطوع يصدر صوتًا', 'The volunteer makes a sound'), m_sound_s2: s('أصغِ جيدًا', 'Listen carefully'), m_sound_s3: s('اختر الشيء الصحيح', 'Pick the right object'),
   dual_brief_note: s('يلعب طفلان معًا بمقبضَي تحكم أو بلوحة المفاتيح.', 'Two players, with two controllers or the keyboard.'), controller_setup: s('إعداد المقابض', 'Controller setup'),
   // ---------- reverse brain
-  rev_practice: s('تدريب: جرّب الأسهم', 'Practice: try the arrows'), rev_rule: s('◀ يتحرك ▶ — ▶ يتحرك ◀', '◀ moves ▶ — ▶ moves ◀'), rev_walls: s('الاصطدام بالجدران', 'Wall bumps'), skip_practice: s('تخطي التدريب', 'Skip practice'),
+  rev_practice: s('تدريب: جرّب الأسهم', 'Practice: try the arrows'), rev_rule: s('انتبه! يمين ويسار معكوسان', 'Careful! Left and right are swapped'), rev_walls: s('الاصطدام بالجدران', 'Wall bumps'), skip_practice: s('تخطي التدريب', 'Skip practice'),
   // ---------- glitch
   gl_mode_title: s('كيف تريد أن تلعب؟', 'How do you want to play?'), gl_mode_read: s('أقرأ ألوان الكلمات', 'I can read the colour words'), gl_mode_match: s('طابق الألوان فقط', 'Just match the colours'),
   gl_q_read: s('ما لون الحبر؟', 'What colour is the ink?'), gl_q_match: s('اختر نفس اللون', 'Pick the same colour'), gl_helper: s('مساعدة الأشكال', 'Shape helper'), gl_need: s('المطلوب للنجاح: {n}', 'Needed to pass: {n}'),

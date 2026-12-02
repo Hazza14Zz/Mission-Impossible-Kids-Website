@@ -137,6 +137,7 @@ for (const [id, win] of plan.filter(([i]) => !only || only.includes(i))) {
   try {
     const agent = await fresh();
     await open(id);
+    if (win === true) { await sleep(1500); await page.screenshot({ path: `QA/screenshots/play_${id}_${lang}_${level}.png` }); }
     await drivers[id](win);
     const kind = await resultKind(win !== false ? 25000 : 30000);
     await sleep(600);

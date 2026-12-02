@@ -1,8 +1,85 @@
 {
-  "at": "2026-12-02T12:42:43.585Z",
+  "at": "2026-12-02T14:19:35.898Z",
   "lang": "ar",
   "level": "easy",
   "results": [
+    {
+      "game": "reverse",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 3394,
+      "ok": true
+    },
+    {
+      "game": "glitch",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 2917,
+      "ok": true
+    },
+    {
+      "game": "secret",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 2318,
+      "ok": true
+    },
+    {
+      "game": "detective",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 4107,
+      "ok": true
+    },
+    {
+      "game": "memory",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 39139,
+      "ok": true
+    },
+    {
+      "game": "robot",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 10350,
+      "ok": true
+    },
+    {
+      "game": "sound",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 12819,
+      "ok": true
+    },
     {
       "game": "tower",
       "lang": "ar",
@@ -11,7 +88,85 @@
       "screen": "win",
       "recorded": "pass",
       "verification": "volunteer",
-      "ms": 452,
+      "ms": 445,
+      "ok": true
+    },
+    {
+      "game": "engineer",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "volunteer",
+      "ms": 510,
+      "ok": true
+    },
+    {
+      "game": "glitch",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 2926,
+      "ok": true
+    },
+    {
+      "game": "detective",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 2325,
+      "ok": true
+    },
+    {
+      "game": "secret",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "auto",
+      "ms": 1888,
+      "ok": true,
+      "wrong_tries": 2
+    },
+    {
+      "game": "memory",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 39140,
+      "ok": true
+    },
+    {
+      "game": "robot",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 13968,
+      "ok": true
+    },
+    {
+      "game": "sound",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "auto",
+      "ms": 11130,
       "ok": true
     },
     {
@@ -22,7 +177,18 @@
       "screen": "try",
       "recorded": "fail",
       "verification": "volunteer",
-      "ms": 448,
+      "ms": 442,
+      "ok": true
+    },
+    {
+      "game": "engineer",
+      "lang": "ar",
+      "level": "easy",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "volunteer",
+      "ms": 556,
       "ok": true
     }
   ],

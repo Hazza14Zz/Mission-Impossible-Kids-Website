@@ -16,7 +16,7 @@ export default function mount(root, ctx) {
     maze = practice ? mazeFor('tutorial', 0) : mazeFor(level, idx);
     pos = maze.start.slice();
     window.__game = { maze, get pos() { return pos; }, get practice() { return practice; } }; // read-only handle for browser tests
-    const cell = Math.min(62 / maze.cols, 33 / maze.rows);
+    const cell = Math.min(56 / maze.cols, 25 / maze.rows, 9);   // must fit 1280x720 under the bars
     const cells = [];
     for (let y = 0; y < maze.rows; y++) for (let x = 0; x < maze.cols; x++) {
       const c = maze.cells[y][x];
