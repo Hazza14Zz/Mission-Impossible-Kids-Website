@@ -7,11 +7,14 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 // Minimal .env loader (no dependency). Real environment variables win.
 function loadEnv() {
-  const f = path.join(ROOT, '.env');
-  if (!fs.existsSync(f)) return;
-  for (const line of fs.readFileSync(f, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
-    if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+  const files = [path.join(ROOT, '.env')];
+  if (process.env.DATA_DIR) files.push(path.join(process.env.DATA_DIR, '.env'));
+  for (const f of files) {
+    if (!fs.existsSync(f)) continue;
+    for (const line of fs.readFileSync(f, 'utf8').split(/\r?\n/)) {
+      const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+      if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+    }
   }
 }
 loadEnv();

@@ -8,6 +8,16 @@ export const URL = process.env.MI_URL || 'http://127.0.0.1:4173';
 export const PIN = () => process.env.MI_PIN || fs.readFileSync(path.resolve('data', 'VOLUNTEER_PIN.txt'), 'utf8').trim();
 
 export async function launch({ width = 1280, height = 720, lang = 'ar', pads = false } = {}) {
+  // MI_CDP_PORT: drive the real desktop app (Qt WebEngine) instead of a standalone Chromium
+  if (process.env.MI_CDP_PORT) {
+    const { attach } = await import('./cdp.mjs');
+    const errors = [];
+    const page = await attach(process.env.MI_CDP_PORT, { errors });
+    await page.setViewportSize({ width, height });
+    await page.evaluate((l) => { try { localStorage.setItem('mi.lang', l); } catch {} }, lang);
+    await page.goto(`${URL}/#/`);
+    return { browser: { close: async () => {} }, ctx: null, page, errors };
+  }
   const browser = await chromium.launch({ executablePath: chromePath(), headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await browser.newContext({ viewport: { width, height }, locale: lang === 'ar' ? 'ar-SA' : 'en-US' });
   await ctx.addInitScript((l) => { try { if (!localStorage.getItem('mi.lang')) localStorage.setItem('mi.lang', l); } catch {} }, lang);

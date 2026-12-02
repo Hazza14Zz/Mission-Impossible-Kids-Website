@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { PORT, HOST, ROOT, getPin, EMAIL_MODE } from './config.js';
+import { PORT, HOST, ROOT, DATA_DIR, getPin, EMAIL_MODE } from './config.js';
+import { saveSecrets, clearSecrets, secretStatus } from './secrets.js';
 import * as D from './db.js';
 import * as E from './email.js';
 import { htmlToPdf, reportPath, BASE, chromePath, closePdf } from './pdf.js';
@@ -47,7 +48,7 @@ const okHost = (h = '') => /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(h);
 export function publicSettings(s) {
   return { event_name_ar: s.event_name_ar, event_name_en: s.event_name_en, event_date: s.event_date, organizer_ar: s.organizer_ar, organizer_en: s.organizer_en,
     default_missions: s.default_missions, disabled: s.disabled, sound: s.sound, reduced_motion: s.reduced_motion, no_timers: s.no_timers, high_contrast: s.high_contrast,
-    deadzone: s.deadzone, memory_seconds: s.memory_seconds, tower_seconds: s.tower_seconds, engineer_seconds: s.engineer_seconds, school_approved: s.school_approved, fullscreen: s.fullscreen };
+    deadzone: s.deadzone, memory_seconds: s.memory_seconds, tower_seconds: s.tower_seconds, engineer_seconds: s.engineer_seconds, school_approved: s.school_approved, fullscreen: s.fullscreen, volume: s.volume, default_difficulty: s.default_difficulty };
 }
 const eventInfo = () => { const s = D.getSettings(); return { ...s, event_ts: Date.parse(s.event_date + 'T12:00:00') || Date.now() }; };
 
@@ -198,7 +199,7 @@ async function api(req, res, url) {
     need(req, url);
     const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'ar';
     const html = eventReportHtml({ lang, stats: buildStats(), base: BASE, event: eventInfo(), test: TEST_MODE });
-    const f = await htmlToPdf(html, path.join(ROOT, 'data', 'reports', `EVENT_${lang}.pdf`));
+    const f = await htmlToPdf(html, path.join(DATA_DIR, 'reports', `EVENT_${lang}.pdf`));
     return send(res, 200, fs.readFileSync(f.file), { 'Content-Type': 'application/pdf', 'Content-Disposition': `inline; filename="Mission_Impossible_Event_Report_${lang.toUpperCase()}.pdf"` });
   }
   if (m === 'POST' && p === '/api/admin/purge') {
@@ -207,10 +208,36 @@ async function api(req, res, url) {
     if (x.all === true) {
       let files = 0;
       for (const rep of D.all('SELECT id, file FROM reports')) { try { fs.rmSync(rep.file, { force: true }); files++; } catch { /* ignore */ } }
-      fs.rmSync(path.join(ROOT, 'data', 'mock_outbox'), { recursive: true, force: true });
+      fs.rmSync(path.join(DATA_DIR, 'mock_outbox'), { recursive: true, force: true });
       out.pdfs = files;
     }
     return send(res, 200, out);
+  }
+  if (m === 'GET' && p === '/api/secrets') { need(req, url); return send(res, 200, { ...secretStatus(), mode: E.getMode(), data_dir: DATA_DIR }); }
+  if (m === 'PUT' && p === '/api/secrets') { need(req, url); const x = await body(); return send(res, 200, saveSecrets({ api_key: x.api_key, sender_email: x.sender_email })); }
+  if (m === 'DELETE' && p === '/api/secrets') { need(req, url); return send(res, 200, clearSecrets()); }
+  if (m === 'POST' && p === '/api/admin/backup') {
+    need(req, url);
+    const f = D.backupTo(path.join(DATA_DIR, 'backups', `mission_${new Date().toISOString().replace(/[:.]/g, '-')}.db`));
+    return send(res, 200, { file: f });
+  }
+  if (m === 'POST' && p === '/api/admin/export-reports') {
+    need(req, url);
+    const dir = path.join(DATA_DIR, 'exports', `reports_${new Date().toISOString().replace(/[:.]/g, '-')}`);
+    fs.mkdirSync(dir, { recursive: true });
+    let n = 0;
+    for (const rep of D.all('SELECT file FROM reports')) { try { fs.copyFileSync(rep.file, path.join(dir, path.basename(rep.file))); n++; } catch { /* missing file */ } }
+    return send(res, 200, { dir, files: n });
+  }
+  if (m === 'POST' && p === '/api/admin/reset') {
+    need(req, url); const x = await body();
+    if (x.confirm !== 'RESET') throw new D.HttpError(400, 'Type RESET to confirm');
+    const backup = D.backupTo(path.join(DATA_DIR, 'backups', `before_reset_${new Date().toISOString().replace(/[:.]/g, '-')}.db`));
+    const files = D.all('SELECT file FROM reports');
+    const counts = D.resetEvent();
+    for (const rep of files) { try { fs.rmSync(rep.file, { force: true }); } catch { /* ignore */ } }
+    fs.rmSync(path.join(DATA_DIR, 'mock_outbox'), { recursive: true, force: true });
+    return send(res, 200, { reset: true, backup, counts });
   }
   if (m === 'GET' && p === '/api/health') return send(res, 200, { ok: true, chrome: !!chromePath(), emailMode: E.getMode() });
   throw new D.HttpError(404, 'Not found');

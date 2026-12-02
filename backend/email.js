@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { EMAIL_MODE, DATA_DIR, brevo } from './config.js';
+import { getSecrets } from './secrets.js';
 import { getJob, updateJob, getReport, getSettings, acceptedToday, listJobs, createJob, getAgent } from './db.js';
 
 export const BREVO_URL = 'https://api.brevo.com/v3/smtp/email';
@@ -42,7 +43,7 @@ export const validEmail = (e) => typeof e === 'string' && e.length <= 120 && /^[
 
 // Build the exact request body we send to Brevo (also used by tests to check the attachment).
 export function buildBrevoPayload(job, report, pdfBuffer) {
-  const b = brevo();
+  const b = cfg();
   return {
     sender: { name: b.senderName, email: b.senderEmail },
     to: [{ email: job.to_email }],
@@ -58,9 +59,12 @@ export const netCode = (e) => e?.cause?.code || e?.code || '';
 
 let fetchImpl = (...a) => fetch(...a);          // replaceable in tests
 export const _setFetch = (f) => { fetchImpl = f; };
-let mode = EMAIL_MODE;
-export const _setMode = (m) => { mode = m; };
-export const getMode = () => mode;
+let forcedMode = null;                         // tests only
+export const _setMode = (m) => { forcedMode = m; };
+// live only when explicitly enabled (env or the volunteer setting); everything else is mock
+export const getMode = () => forcedMode ?? (EMAIL_MODE === 'live' || getSettings().email_live === true ? 'live' : 'mock');
+// credentials: protected local store first, then environment; the sender name is a volunteer setting
+const cfg = () => { const b = brevo(), sec = getSecrets(); return { key: sec.api_key || b.key, senderEmail: sec.sender_email || b.senderEmail, senderName: getSettings().sender_name || b.senderName }; };
 
 const bumpDelay = (tries) => Math.min(5 * 60_000, 15_000 * 2 ** Math.min(tries, 5));
 const tomorrow = () => { const d = new Date(); d.setHours(24, 5, 0, 0); return d.getTime(); };
@@ -80,7 +84,7 @@ export async function processJob(id) {
   try { pdf = fs.readFileSync(report.file); } catch { return updateJob(id, { status: 'failed', last_error: 'report_file_missing' }); }
   job = updateJob(id, { status: 'sending', tries: job.tries + 1, last_error: null });
 
-  if (mode === 'mock') {
+  if (getMode() === 'mock') {
     const dir = path.join(DATA_DIR, 'mock_outbox'); fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, `${id}.json`), JSON.stringify({
       note: 'MOCK MODE: nothing was transmitted', subject: CONTENT[job.lang].subject, attachment: attachmentName(job.agent_id, job.lang),
@@ -88,7 +92,7 @@ export async function processJob(id) {
     }, null, 2));
     return updateJob(id, { status: 'accepted', provider_id: 'mock-' + id.slice(0, 8) });
   }
-  const b = brevo();
+  const b = cfg();
   if (!b.key || !b.senderEmail) return updateJob(id, { status: 'failed', last_error: 'brevo_not_configured' });
   try {
     const res = await fetchImpl(BREVO_URL, {
@@ -119,7 +123,7 @@ export async function processJob(id) {
 export async function checkDelivery(id) {
   const job = getJob(id);
   if (!job || job.status !== 'accepted' || job.mode !== 'live' || !job.provider_id) return job;
-  const b = brevo();
+  const b = cfg();
   try {
     const res = await fetchImpl(`https://api.brevo.com/v3/smtp/statistics/events?messageId=${encodeURIComponent(job.provider_id)}&event=delivered`, {
       headers: { 'api-key': b.key, accept: 'application/json' }, signal: AbortSignal.timeout(15_000),
@@ -130,12 +134,12 @@ export async function checkDelivery(id) {
 }
 
 export function enqueue({ agent_id, report_id, to, to2, consent }) {
-  if (mode === 'live' && !getSettings().school_approved) throw Object.assign(new Error('School approval is not recorded in settings'), { status: 400 });
+  if (getMode() === 'live' && !getSettings().school_approved) throw Object.assign(new Error('School approval is not recorded in settings'), { status: 400 });
   if (consent !== true) throw Object.assign(new Error('Consent is required'), { status: 400 });
   if (!validEmail(to) || to.trim().toLowerCase() !== String(to2 || '').trim().toLowerCase()) throw Object.assign(new Error('E-mail addresses must be valid and match'), { status: 400 });
   const report = getReport(report_id);
   if (!report || report.agent_id !== agent_id || !getAgent(agent_id)) throw Object.assign(new Error('Report does not belong to this agent'), { status: 400 });
-  const r = createJob({ agent_id, report_id, lang: report.lang, to: to.trim(), mode });
+  const r = createJob({ agent_id, report_id, lang: report.lang, to: to.trim(), mode: getMode() });
   if (!r.duplicate) setImmediate(() => processJob(r.job.id).catch(() => {}));
   return r;
 }

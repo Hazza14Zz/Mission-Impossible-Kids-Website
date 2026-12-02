@@ -2,9 +2,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID, createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT } from './config.js';
+import { ROOT, DATA_DIR } from './config.js';
 
-export const DB_PATH = process.env.DB_PATH || path.join(ROOT, 'data', 'mission.db');
+export const DB_PATH = process.env.DB_PATH || path.join(DATA_DIR, 'mission.db');
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 export const db = new DatabaseSync(DB_PATH);
 db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 4000;');
@@ -60,6 +60,7 @@ export const DEFAULT_SETTINGS = {
   deadzone: 0.2, memory_seconds: { easy: 10, medium: 7, hard: 5 },
   email_daily_limit: 280, email_retention_hours: 24, tower_seconds: { easy: 90, medium: 120, hard: 150 },
   engineer_seconds: 60, school_approved: false, fullscreen: true,
+  sender_name: 'العميل الصغير | Mission Impossible', email_live: false, volume: 0.8, default_difficulty: 'easy',
 };
 export function getSettings() {
   const s = { ...DEFAULT_SETTINGS };
@@ -246,6 +247,21 @@ export function purgePersonal({ all: everything = false } = {}) {
     let nick = 0;
     if (everything) nick = run('UPDATE agents SET nickname=NULL WHERE nickname IS NOT NULL').changes;
     return { emails: Number(r.changes), nicknames: Number(nick) };
+  });
+}
+export function backupTo(file) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  db.exec(`VACUUM INTO '${file.replace(/'/g, "''")}'`);
+  return file;
+}
+// Protected event reset: removes every participant record. Settings stay.
+export function resetEvent() {
+  return tx(() => {
+    const counts = {};
+    for (const t of ['email_jobs', 'reports', 'audit', 'attempts', 'team_members', 'teams', 'sessions', 'agents']) {
+      counts[t] = Number(run(`DELETE FROM ${t}`).changes);
+    }
+    return counts;
   });
 }
 export function dashboardRows() {
