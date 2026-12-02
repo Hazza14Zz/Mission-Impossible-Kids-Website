@@ -1,6 +1,6 @@
 # Emergency troubleshooting / حل المشاكل السريع
 
-Normal start: double-click `MissionImpossible.exe`. Nothing else is needed (no browser, no terminal, no internet).
+Normal start: double-click `START_DESKTOP_APP.bat` (or `MissionImpossible.exe` if a build exists). Nothing else is needed (no browser, no terminal, no internet).
 
 | Problem / المشكلة | What to do / الحل |
 |---|---|

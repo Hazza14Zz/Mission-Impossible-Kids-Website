@@ -21,7 +21,12 @@ def parse_args(argv):
     ap.add_argument("--port", type=int, help="preferred backend port")
     ap.add_argument("--self-test", action="store_true", help="start backend + PDF service, print a JSON report, exit")
     ap.add_argument("--no-single-instance", action="store_true")
-    return ap.parse_args(argv)
+    args = ap.parse_args(argv)
+    if args.self_test and not args.data_dir:
+        # the self-test creates a test agent + report: never write them into the real event database
+        import tempfile
+        args.data_dir = tempfile.mkdtemp(prefix="mi_selftest_")
+    return args
 
 
 def setup_logging(data: Path):

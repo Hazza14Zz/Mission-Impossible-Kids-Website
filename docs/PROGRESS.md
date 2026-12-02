@@ -36,3 +36,8 @@ Follow-up user instructions after the first prompt:
 - Brevo: key stored only via DPAPI secrets in the data folder (never in git); verified sender hazzatiger2023@gmail.com; live mode on. A real report e-mail with PDF was sent and Brevo reported "delivered".
 - Brevo blocks unknown IPs unless "authorised IPs" is disabled in the Brevo account — must be off for the venue network.
 - Tests: unit 56/56; games EN medium 18/18; reverse AR easy/medium/hard win+fail all pass.
+
+## 2026-12-02 (late night) — fresh start for the event
+- All databases reset (event %LOCALAPPDATA%\MissionImpossible, web data/, test copy) with backups; first child = AGENT-0001. Brevo key + settings kept.
+- New START_DESKTOP_APP.bat = event launcher (fullscreen, real data, no debug port). RUN_DESKTOP_DEV.bat is for tests only.
+- --self-test now uses a throw-away data folder (it used to leave a test agent in the event DB).
