@@ -60,7 +60,7 @@ def pyinstaller():
     run([sys.executable, DESK / "make_icon.py"])
     run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--name", "MissionImpossible",
          "--icon", DESK / "icon" / "mission.ico", "--paths", DESK,
-         "--add-data", f"{STAGE};app", "--add-data", f"{DESK / 'inject'};desktop_inject", "--add-data", f"{DESK / 'icon'};desktop_icon",
+         "--add-data", f"{STAGE};app", "--add-data", f"{DESK / 'inject'};desktop_inject", "--add-data", f"{DESK / 'icon'};desktop_icon", "--add-data", f"{DESK / 'phone'};desktop_phone", "--hidden-import", "segno",
          "--distpath", DIST, "--workpath", BUILD / "pyi", "--specpath", BUILD,
          "--exclude-module", "tkinter", "--exclude-module", "PySide6.QtQuick", "--exclude-module", "PySide6.QtQml", "--exclude-module", "PySide6.Qt3DCore",
          "--exclude-module", "PySide6.QtMultimedia", "--exclude-module", "PySide6.QtCharts", "--exclude-module", "PySide6.QtDataVisualization",

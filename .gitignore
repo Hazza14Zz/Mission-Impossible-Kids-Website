@@ -12,3 +12,6 @@ QA/screenshots/dev_*
 QA/screenshots/ERR_*
 dist/
 build/
+QA/screenshots/phone_*
+__pycache__/
+*.pyc

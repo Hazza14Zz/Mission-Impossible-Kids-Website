@@ -184,6 +184,14 @@ export const STRINGS = {
   pf_on: s('مفعّل', 'On'), pf_off: s('متوقف', 'Off'), pf_fs: s('ملء الشاشة', 'Fullscreen'), pf_pads: s('إعداد أيدي التحكم', 'Set up controllers'),
   pf_event: s('إعدادات الفعالية (للمتطوع)', 'Event settings (volunteer)'), pf_reset: s('إعادة الإعدادات الافتراضية', 'Restore defaults'), pf_test: s('جرّب الصوت', 'Test sound'),
   pf_hint: s('تُحفظ هذه الإعدادات على هذا الجهاز فقط. تنقّل بيد التحكم بالأسهم و A.', 'These are saved on this device only. Use the D-pad and A on a controller.'),
+  // ---------- phone as controller
+  ph_title: s('العب بهاتفك', 'Play with your phone'), ph_card: s('امسح لتلعب بهاتفك', 'Scan to play with your phone'), ph_scan: s('امسح الرمز بكاميرا الهاتف', 'Scan the code with the phone camera'),
+  ph_on: s('متصل', 'connected'), ph_off: s('انقطع', 'dropped'), ph_none: s('لا يوجد هاتف متصل بعد', 'No phone connected yet'), ph_count: s('هواتف متصلة: {n}', 'Phones connected: {n}'),
+  ph_reset: s('فصل كل الهواتف ورمز جديد', 'Disconnect all, new code'), ph_lost: s('انقطع الهاتف', 'Phone disconnected'), ph_rescan: s('أعد مسح الرمز للمتابعة', 'Scan the code again to continue'),
+  ph_tip_wifi: s('الهاتف والكمبيوتر على نفس شبكة الواي فاي', 'Phone and computer must be on the same Wi-Fi'),
+  ph_tip_fw: s('إذا لم تفتح الصفحة: شغّل ملف ALLOW_PHONE_CONTROLLER.bat مرة واحدة', 'Page not opening? Run ALLOW_PHONE_CONTROLLER.bat once'),
+  ph_tip_hotspot: s('شبكات المدارس قد تمنع الاتصال: استخدم نقطة اتصال من هاتف', 'School Wi-Fi may block it: use a phone hotspot'),
+  ph_nonet: s('الكمبيوتر غير متصل بأي شبكة. صِله بالواي فاي أو بنقطة اتصال.', 'This computer is on no network. Connect it to Wi-Fi or a hotspot.'),
   // ---------- settings
   se_title: s('إعدادات الفعالية', 'Event settings'), se_event: s('الفعالية', 'Event'), se_name_ar: s('اسم الفعالية (عربي)', 'Event name (Arabic)'), se_name_en: s('اسم الفعالية (إنجليزي)', 'Event name (English)'),
   se_org_ar: s('الجهة المنظمة (عربي)', 'Organizer (Arabic)'), se_org_en: s('الجهة المنظمة (إنجليزي)', 'Organizer (English)'), se_date: s('تاريخ الفعالية', 'Event date'),

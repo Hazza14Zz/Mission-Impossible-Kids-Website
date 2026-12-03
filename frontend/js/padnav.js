@@ -19,7 +19,10 @@ function scopeRoot() {
   return m[m.length - 1] || document;
 }
 const items = () => [...scopeRoot().querySelectorAll(SEL)].filter(visible);
-function primary(list) { return list.find((e) => e.matches('.btn.yellow, .btn.green')) || list.find((e) => e.closest('#app')) || list[0]; }
+function primary(list) {
+  const body = list.filter((e) => !e.closest('.gamebar, #topbar, .phcard'));   // never start on Home/Exit
+  return body.find((e) => e.matches('.btn.yellow, .btn.green')) || body.find((e) => e.closest('#app')) || body[0] || list[0];
+}
 function cur(list) { const a = document.activeElement; return list.includes(a) ? a : null; }
 function focus(e) { if (!e) return; document.documentElement.classList.add('padmode'); e.focus({ preventScroll: false }); e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
 

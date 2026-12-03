@@ -22,7 +22,7 @@
     try { raw = Array.from(orig() || []); } catch { /* ignore */ }
     for (const p of raw) {
       if (!p || !p.connected) continue;
-      if (isX(p.id) && native.length) continue;          // native adapter already reports this device
+      if (isX(p.id) && native.some((n) => isX(n.id))) continue;          // native adapter already reports this device
       out.push(clone(p, out.length, 'browser'));
     }
     return out;

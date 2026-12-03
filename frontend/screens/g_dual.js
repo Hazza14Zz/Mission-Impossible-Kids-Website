@@ -3,6 +3,7 @@
 import { T, t } from '/js/i18n.js';
 import { sfx } from '/js/audio.js';
 import { icon } from '/js/icons.js';
+import { phoneQrHtml } from '/js/phone.js';
 import { loadCtrl, saveCtrl, readPads, resolve, readopt, shortId, autoAssign } from '/js/pads.js';
 import { mapInputs, newlyPressed, applyDeadzone } from '/games/dual/inputmap.js';
 import { newState, step, DT, W, VEH, PHYS, rectOf, gateOn, gateWarn, avoided, progress, CATCH_DIST } from '/games/dual/logic.js';
@@ -67,7 +68,8 @@ export default function mount(root, ctx) {
   const sprite = makeCarSprite();
 
   // ------------------------------------------------------------ flow
-  const center = (html) => { el('#dcenter').innerHTML = html; el('#dcenter').hidden = !html; import('/js/i18n.js').then((i) => i.applyI18n(el('#dcenter'))); };
+  let shown = null;
+  const center = (html) => { if (html === shown && el('#dcenter').innerHTML) return; shown = html; el('#dcenter').innerHTML = html; el('#dcenter').hidden = !html; import('/js/i18n.js').then((i) => i.applyI18n(el('#dcenter'))); };
   function setup() {
     phase = 'setup'; poll();
     const miss = ['p1', 'p2'].filter((k) => ctrl[k] && !resolve(snaps, ctrl[k]));
@@ -93,7 +95,7 @@ export default function mount(root, ctx) {
   // ------------------------------------------------------------ disconnect / reconnect (never a failure)
   function overlayDisc() {
     const names = lostSlots.map((k) => t(k === 'p1' ? 'dc_p1' : 'dc_p2')).join(' + ');
-    center(`<div class="dsetup"><h2>⏸ ${T('dc_disc')}</h2><p class="big">${names}</p><p>${T('dc_reconnect')}</p><div class="row"><button class="btn ghost" id="dcancel">${T('exit')}</button></div></div>`);
+    center(`<div class="dsetup"><h2>⏸ ${T('dc_disc')}</h2><p class="big">${names}</p><p>${T('dc_reconnect')}</p>${phoneQrHtml('indrop')}<div class="row"><button class="btn ghost" id="dcancel">${T('exit')}</button></div></div>`);
     el('#dcancel').onclick = () => ctx.go('wheel');
   }
   function checkDisc() {

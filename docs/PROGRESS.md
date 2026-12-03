@@ -63,3 +63,11 @@ Follow-up user instructions after the first prompt:
 ## 2026-12-03 - moved to another Claude profile
 - Old session 32005d93-790d-4c68-a559-62a56cda83af (transcript, tool results, file history, session-env) copied from ~/.claude-a to ~/.claude. Originals kept. Transcripts stay outside this repo.
 - State at handoff: working tree clean and in sync with origin. The .exe has NOT been rebuilt since the controller/settings, PDF, player-name and on-screen-keyboard changes; START_DESKTOP_APP.bat runs the current source. Rebuild with `python desktop/build.py`.
+
+## Phone as controller via QR code (no physical pads at the event)
+- desktop/mi_app/phonepad.py: LAN server on TCP 4180 (page + WebSocket only; Node backend stays on 127.0.0.1), random join key in data-dir/phone_key.txt, 4 player slots, release after 1.5 s silence, drop after 5 s, slot held 60 s. QR made offline with segno.
+- desktop/phone/: PS-style touch controller (D-pad, two sticks, face + shoulder buttons, Share/Options).
+- Phones are merged into window.__miPush as standard gamepads. frontend/js/phone.js: QR card on start screen, 📱 button in the top bar (pauses a running mission), corner QR card when a phone drops, QR in Dual Control's disconnect overlay; button in My settings.
+- Fixes found on the way: first controller focus no longer lands on in-game Home; Dual Control overlay no longer rebuilds its buttons every frame.
+- Tests (SIMULATED phone in headless Chromium, no real handset): tests/e2e/phone_desktop.mjs 19/19 (ar), phone_games.mjs 6/6 screen missions start and take focus; padnav 11/11; node unit 56/56; tests/unit/test_phonepad.py 10/10.
+- NOT done: real phone test; firewall rule (user runs ALLOW_PHONE_CONTROLLER.bat); EXE rebuild (user's EXE from dist/ was running, so dist/ was not touched). Source run: START_DESKTOP_APP.bat.
