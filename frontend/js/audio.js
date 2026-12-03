@@ -1,6 +1,7 @@
 // Optional sound effects synthesised with WebAudio (no files, no network). Off when settings.sound is false.
 let ctx = null, enabled = true;
 export const setSoundEnabled = (v) => { enabled = !!v; };
+let vmul = 1; export const setVolume = (v) => { vmul = Math.max(0, Math.min(1, v)); };
 function ac() {
   if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; } }
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
@@ -13,7 +14,7 @@ function tone(freq, dur = 0.12, type = 'sine', vol = 0.12, at = 0, slide = 0) {
   o.type = type; o.frequency.setValueAtTime(freq, c.currentTime + at);
   if (slide) o.frequency.linearRampToValueAtTime(freq + slide, c.currentTime + at + dur);
   g.gain.setValueAtTime(0.0001, c.currentTime + at);
-  g.gain.exponentialRampToValueAtTime(vol, c.currentTime + at + 0.01);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * vmul), c.currentTime + at + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + at + dur);
   o.connect(g).connect(c.destination); o.start(c.currentTime + at); o.stop(c.currentTime + at + dur + 0.02);
 }

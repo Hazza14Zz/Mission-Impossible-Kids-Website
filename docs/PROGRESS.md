@@ -45,3 +45,8 @@ Follow-up user instructions after the first prompt:
 ## 2026-12-03 - built EXE
 - dist/MissionImpossible/MissionImpossible.exe (+ dist/MissionImpossible_Portable.zip) built from latest code; fixed frozen-build icon/inject paths (self-test failed before). EXE: 18/18 games AR medium, padnav 11/11, dual easy all pass (simulated pads).
 - START_EXE_APP.bat launches it with the real event data.
+
+## Controller freedom + "My settings" page
+- padnav.js: movement now measures edge-to-edge gaps and weights sideways offset less when buttons overlap in the perpendicular axis, so D-pad/stick reaches the neighbouring button directly (diagonal stick moves along the stronger axis). A new screen starts with no top-bar button focused.
+- New `#/prefs` page (top-bar ⚙, no PIN): language, sound on/off + volume, reduce motion, high contrast, no timers, controller menu speed (slow/normal/fast), fullscreen, controller setup, restore defaults. Saved per device in localStorage `mi.prefs` and overrides the event settings (`eff()` in state.js). Buttons only, so it is usable with a pad. Volunteer event settings moved behind the 🔒 button (or the link on this page).
+- Verified in the desktop app with SIMULATED pads (not physical): padnav 11/11, unit tests pass, screenshot QA/screenshots/prefs_ar.png.

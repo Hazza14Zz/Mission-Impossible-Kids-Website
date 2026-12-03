@@ -175,6 +175,13 @@ export const STRINGS = {
   ad_records: s('سجلات العملاء المجهولة', 'Anonymous agent records'), ad_export: s('التصدير والتقارير', 'Export & reports'), ad_csv: s('تصدير CSV مجهول', 'Anonymised CSV'),
   ad_purge: s('حذف البيانات الشخصية', 'Delete personal data'), ad_purge_hint: s('يحذف عناوين البريد والألقاب وملفات التقارير ويبقي الإحصاءات المجهولة.', 'Deletes e-mail addresses, nicknames and report files; anonymous statistics stay.'),
   ad_purge_confirm: s('سيُحذف كل بريد ولقب وتقرير محفوظ ولا يمكن التراجع. هل أنت متأكد؟', 'Every stored e-mail address, nickname and report file will be deleted. This cannot be undone. Are you sure?'), ad_purged: s('تم حذف {n} عنوان بريد', '{n} e-mail address(es) deleted'),
+  // ---------- device settings (no PIN)
+  prefs_title: s('إعداداتي', 'My settings'), pf_lang: s('اللغة', 'Language'), pf_sound: s('المؤثرات الصوتية', 'Sound effects'), pf_volume: s('مستوى الصوت', 'Volume'),
+  pf_motion: s('تقليل الحركة', 'Reduce motion'), pf_contrast: s('تباين عالٍ', 'High contrast'), pf_timers: s('بدون مؤقتات في الألعاب', 'No game timers'),
+  pf_padspeed: s('سرعة التنقل بيد التحكم', 'Controller menu speed'), pf_slow: s('بطيء', 'Slow'), pf_normal: s('عادي', 'Normal'), pf_fast: s('سريع', 'Fast'),
+  pf_on: s('مفعّل', 'On'), pf_off: s('متوقف', 'Off'), pf_fs: s('ملء الشاشة', 'Fullscreen'), pf_pads: s('إعداد أيدي التحكم', 'Set up controllers'),
+  pf_event: s('إعدادات الفعالية (للمتطوع)', 'Event settings (volunteer)'), pf_reset: s('إعادة الإعدادات الافتراضية', 'Restore defaults'), pf_test: s('جرّب الصوت', 'Test sound'),
+  pf_hint: s('تُحفظ هذه الإعدادات على هذا الجهاز فقط. تنقّل بيد التحكم بالأسهم و A.', 'These are saved on this device only. Use the D-pad and A on a controller.'),
   // ---------- settings
   se_title: s('إعدادات الفعالية', 'Event settings'), se_event: s('الفعالية', 'Event'), se_name_ar: s('اسم الفعالية (عربي)', 'Event name (Arabic)'), se_name_en: s('اسم الفعالية (إنجليزي)', 'Event name (English)'),
   se_org_ar: s('الجهة المنظمة (عربي)', 'Organizer (Arabic)'), se_org_en: s('الجهة المنظمة (إنجليزي)', 'Organizer (English)'), se_date: s('تاريخ الفعالية', 'Event date'),

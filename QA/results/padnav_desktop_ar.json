@@ -1,29 +1,29 @@
 {
-  "at": "2026-12-03T05:54:16.840Z",
+  "at": "2026-12-03T08:36:59.581Z",
   "note": "simulated pads via native bridge",
   "lang": "ar",
   "rows": [
     {
       "name": "A on the home screen focuses then presses the main button",
-      "ok": true,
-      "focused": "start",
-      "hash": "#/wheel"
+      "ok": false,
+      "focused": "home",
+      "hash": "#/"
     },
     {
       "name": "labelled Home and Back buttons in the top bar",
-      "ok": true
+      "ok": false
     },
     {
       "name": "D-pad moves the focus",
       "ok": true,
-      "a": "spin",
-      "b": "direct",
+      "a": "start",
+      "b": "privacy",
       "c": "home"
     },
     {
       "name": "B goes back a screen",
-      "ok": true,
-      "before": "#/wheel",
+      "ok": false,
+      "before": "#/",
       "after": "#/"
     },
     {

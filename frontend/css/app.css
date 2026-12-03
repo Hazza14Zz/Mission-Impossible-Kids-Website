@@ -424,3 +424,11 @@ fieldset label{display:grid;gap:.15rem;font-weight:700;font-size:.98rem}fieldset
 .rv-pad{grid-template-columns:repeat(3,6rem);grid-template-rows:repeat(3,6rem)}.rv-pad .pbtn{font-size:2.6rem}
 .pbtn.is-ok{background:var(--green);color:#fff}.pbtn.is-bad{background:var(--orange);color:#fff}
 .rv-legend{display:flex;gap:2rem;font-size:1.2rem;margin:0}.rv-legend .opposite{color:#93C5FD}.rv-legend .same{color:#86EFAC}
+
+/* ---------- My settings (device preferences) */
+.prefsscr .panel{height:100%;display:grid;grid-template-rows:auto 1fr auto auto;gap:.6rem;overflow:hidden}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;align-content:start;overflow:auto}
+.pf-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(255,255,255,.07);border-radius:1rem;padding:.55rem .9rem;font-size:1.15rem;font-weight:700}
+.pf-t{min-width:7rem}.pf-step{display:flex;align-items:center;gap:.5rem}.pf-step b{min-width:3.4rem;text-align:center}
+.pf-row{padding:.3rem .8rem;font-size:1.05rem;color:var(--navy,#0B1B3A);background:#E8EEF8}
+.pf-row .btn{padding:.35rem .9rem;font-size:1.05rem;min-height:0}.prefsscr h1{margin:0;font-size:1.8rem}.prefsscr .hint{margin:0}

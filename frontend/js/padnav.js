@@ -3,6 +3,8 @@
 // Works with any pad the browser (or the native XInput adapter) reports; standard and non-standard mappings.
 // It switches itself off while a game reads the pad directly (Dual Control driving, games using gamekit.padNav).
 const SEL = 'button:not([disabled]), a[href], input:not([disabled]), select, [tabindex]:not([tabindex="-1"]), .lvlcard';
+import { prefs } from '/js/state.js';
+const REPEAT = { slow: 420, normal: 260, fast: 130 };
 let prevBtn = {}, held = null, since = 0;
 export const padOwners = { n: 0 };   // incremented by games that read directions themselves
 
@@ -29,10 +31,14 @@ function move(dir) {
   for (const e of list) {
     if (e === c) continue;
     const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, dx = x - ax, dy = y - ay;
-    const main = dir === 'up' ? -dy : dir === 'down' ? dy : dir === 'left' ? -dx : dx;
-    const side = dir === 'up' || dir === 'down' ? Math.abs(dx) : Math.abs(dy);
-    if (main <= 4) continue;
-    const s = main + side * 2.2;
+    // "ahead" is measured edge to edge, so a button in the next row/column is reachable even when it is offset sideways
+    const vert = dir === 'up' || dir === 'down';
+    const gap = dir === 'up' ? a.top - r.bottom : dir === 'down' ? r.top - a.bottom : dir === 'left' ? a.left - r.right : r.left - a.right;
+    const centreAhead = dir === 'up' ? -dy : dir === 'down' ? dy : dir === 'left' ? -dx : dx;
+    if (centreAhead <= 4 || (gap < -Math.min(a.width, a.height) * 0.6 && !c.contains(e) && !e.contains(c))) continue;
+    const side = vert ? Math.abs(dx) : Math.abs(dy);
+    const overlap = vert ? Math.min(a.right, r.right) - Math.max(a.left, r.left) : Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top);
+    const s = Math.max(0, gap) + side * (overlap > 0 ? 0.35 : 1.0);
     if (s < bestS) { bestS = s; best = e; }
   }
   if (best) focus(best);
@@ -68,7 +74,9 @@ function loop(now) {
     const b = (i) => !!(p.buttons[i] && (p.buttons[i].pressed || p.buttons[i].value > 0.5));
     const ax = p.axes[0] || 0, ay = p.axes[1] || 0;
     if (!dir) {
-      if (b(12) || ay < -0.6) dir = 'up'; else if (b(13) || ay > 0.6) dir = 'down';
+      // stick: pick the stronger axis so diagonals still move
+      if (Math.abs(ax) > 0.5 && Math.abs(ay) > 0.5) { if (Math.abs(ay) >= Math.abs(ax)) { dir = ay < 0 ? 'up' : 'down'; } else { dir = ax < 0 ? 'left' : 'right'; } }
+      else if (b(12) || ay < -0.6) dir = 'up'; else if (b(13) || ay > 0.6) dir = 'down';
       else if (b(14) || ax < -0.6) dir = 'left'; else if (b(15) || ax > 0.6) dir = 'right';
     }
     const was = prevBtn[p.index] || [];
@@ -77,11 +85,14 @@ function loop(now) {
     prevBtn[p.index] = nowB;
   }
   if (suspended()) { held = dir; return; }
-  if (dir && (dir !== held || now - since > 260)) { since = now; move(dir); }
+  if (dir && (dir !== held || now - since > REPEAT[(prefs.get().padSpeed) || 'normal'])) { since = now; move(dir); }
   held = dir;
   if (edges.has(0) || edges.has(9)) press();
   else if (edges.has(1)) back();
 }
+// a new screen starts with nothing focused, so the first A press lights up that screen's main button
+let lastHash = location.hash;
+addEventListener('hashchange', () => { if (location.hash !== lastHash) { lastHash = location.hash; const a = document.activeElement; if (a && a !== document.body && a.closest('#topbar')) a.blur(); } });
 export function startPadNav() {
   addEventListener('mousemove', () => document.documentElement.classList.remove('padmode'), { passive: true });
   requestAnimationFrame(loop);

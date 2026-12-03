@@ -1,6 +1,6 @@
 // Mission shell: briefing -> game -> result. Every game is a module exporting default mount(root, ctx).
 import { T, A, t, getLang } from '/js/i18n.js';
-import { S, difficulty, summary, targetReached, refreshAgent } from '/js/state.js';
+import { S, eff, difficulty, summary, targetReached, refreshAgent } from '/js/state.js';
 import { patch } from '/js/api.js';
 import { icon } from '/js/icons.js';
 import { scope } from '/js/util.js';
@@ -109,7 +109,7 @@ export default function mission(root, { params, sc, go }) {
     clock.start();
     const ctx = {
       sc: gameSc, level, settings: S.settings, clock, id, mission: m,
-      noTimers: !!S.settings.no_timers, agentId: S.agent.id, team: S.team,
+      noTimers: !!eff('no_timers'), agentId: S.agent.id, team: S.team,
       finish: (r) => finish(r), requireVolunteer, toast, go, lang: getLang,
     };
     try {

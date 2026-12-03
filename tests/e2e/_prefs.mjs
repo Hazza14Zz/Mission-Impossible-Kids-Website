@@ -1,0 +1,13 @@
+import { launch } from './lib.mjs';
+const { page, errors } = await launch({ lang: 'ar' });
+const sleep = (ms) => page.waitForTimeout(ms);
+await page.cdp('Network.enable'); await page.cdp('Network.clearBrowserCache');
+await page.evaluate(() => { localStorage.removeItem('mi.prefs'); location.hash = '#/'; location.reload(); }); await sleep(1500);
+await page.locator('#topbar [data-act="prefs"]').click(); await sleep(700);
+console.log(await page.evaluate(() => location.hash));
+await page.screenshot({ path: 'QA/screenshots/prefs_ar.png' });
+await page.locator('[data-sw="sound"]').click(); await sleep(200);
+console.log(await page.evaluate(() => localStorage.getItem('mi.prefs')), await page.evaluate(() => document.activeElement.dataset.sw));
+await page.locator('[data-sw="high_contrast"]').click(); await sleep(200);
+console.log(await page.evaluate(() => document.documentElement.classList.contains('contrast')));
+console.log('errors', JSON.stringify(errors));

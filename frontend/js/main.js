@@ -23,6 +23,7 @@ export const routes = {
   volunteer: () => import('/screens/volunteer.js'),
   admin: () => import('/screens/admin.js'),
   settings: () => import('/screens/settings.js'),
+  prefs: () => import('/screens/prefs.js'),
 };
 export async function go(path) {
   if (current && current.canLeave && !(await current.canLeave())) return false;
@@ -32,7 +33,7 @@ export async function go(path) {
 }
 // Back = the screen you came from (falls back to a sensible parent).
 const hist = [];
-const PARENT = { start: '', wheel: '', mission: 'wheel', team: 'wheel', session: 'wheel', report: 'session', volunteer: '', admin: 'volunteer', settings: 'volunteer', controllers: 'volunteer' };
+const PARENT = { start: '', wheel: '', mission: 'wheel', team: 'wheel', session: 'wheel', report: 'session', volunteer: '', admin: 'volunteer', settings: 'volunteer', prefs: '', controllers: 'volunteer' };
 function goBack() {
   const here = location.hash.replace(/^#\/?/, '');
   while (hist.length && hist[hist.length - 1] === here) hist.pop();
@@ -84,7 +85,8 @@ function renderTop() {
       <button class="tbtn navbtn home" data-act="home">🏠 <b>${T('home_btn')}</b></button>` : ''}
       ${S.test ? `<span class="testflag">${T('test_mode')}</span>` : ''}
       <button class="tbtn" data-act="lang" ${A('aria-label', 'toggle_lang')}><b>${getLang() === 'ar' ? 'EN' : 'عربي'}</b></button>
-      <button class="tbtn" data-act="vol" ${A('aria-label', 'volunteer')}>⚙</button>
+      <button class="tbtn" data-act="prefs" ${A('aria-label', 'prefs_title')}>⚙</button>
+      <button class="tbtn" data-act="vol" ${A('aria-label', 'volunteer')}>🔒</button>
       <button class="tbtn" data-act="fs" ${A('aria-label', 'fullscreen')}>⛶</button>
     </div>`;
 }
@@ -94,6 +96,7 @@ top.addEventListener('click', async (e) => {
   if (b.dataset.act === 'lang') toggleLang();
   if (b.dataset.act === 'home') go('');
   if (b.dataset.act === 'back') goBack();
+  if (b.dataset.act === 'prefs') go('prefs');
   if (b.dataset.act === 'vol') { if (await requireVolunteer()) go('volunteer'); }
   if (b.dataset.act === 'fs') toggleFs();
 });

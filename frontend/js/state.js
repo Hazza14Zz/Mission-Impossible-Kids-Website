@@ -1,16 +1,21 @@
 import { get } from './api.js';
-import { setSoundEnabled } from './audio.js';
+import { setSoundEnabled, setVolume } from './audio.js';
 import { agentSummary } from '/games/stats.js';
 
+const PK = 'mi.prefs';
+export const prefs = { get() { try { return JSON.parse(localStorage.getItem(PK) || '{}'); } catch { return {}; } },
+  set(k, v) { const p = prefs.get(); p[k] = v; localStorage.setItem(PK, JSON.stringify(p)); } };
+// device preference wins over the event setting when the visitor has chosen one
+export const eff = (k) => { const p = prefs.get(); return p[k] !== undefined ? p[k] : S.settings[k]; };
 export const S = { settings: {}, agent: null, test: false, emailMode: 'mock', authed: false, team: null };
 export const bus = new EventTarget();
 const emit = (n) => bus.dispatchEvent(new CustomEvent(n));
 
 export function applySettingsToDom() {
   const r = document.documentElement;
-  r.classList.toggle('reduced', !!S.settings.reduced_motion || matchMedia('(prefers-reduced-motion: reduce)').matches);
-  r.classList.toggle('contrast', !!S.settings.high_contrast);
-  setSoundEnabled(S.settings.sound !== false);
+  r.classList.toggle('reduced', !!eff('reduced_motion') || matchMedia('(prefers-reduced-motion: reduce)').matches);
+  r.classList.toggle('contrast', !!eff('high_contrast'));
+  setSoundEnabled(eff('sound') !== false); setVolume(prefs.get().volume ?? 1);
 }
 export async function loadState() {
   const st = await get('/api/state');
