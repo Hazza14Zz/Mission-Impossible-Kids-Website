@@ -119,6 +119,16 @@ td:last-child{border-inline-end:.3mm solid var(--n20);border-start-end-radius:3m
 .areas{display:flex;flex-wrap:wrap;gap:2mm}.areas span{background:var(--n05);border-radius:5mm;padding:1mm 3.2mm;font-size:8.5pt}
 .enc{margin-top:6mm;background:var(--yellow);border-radius:4mm;padding:4.5mm 6mm;font-family:var(--disp);font-size:12pt;font-weight:700;line-height:1.45}
 .foot{position:absolute;inset-inline:14mm;bottom:8mm;font-size:7.5pt;color:var(--n60);border-top:.3mm solid var(--n20);padding-top:2mm}
+/* the agent report may need more than one page when many missions were played: never clip, let it flow */
+.page.flow{height:296mm;min-height:0;overflow:visible;display:flex;flex-direction:column}
+.page.flow{page-break-after:auto;break-after:auto}.page.flow + .page{break-before:page}
+.page.flow .wrap{flex:1}
+.page.flow .foot{position:static;margin:8mm 14mm 8mm;flex:none}
+tr{break-inside:avoid}thead{display:table-header-group}.enc,.areas{break-inside:avoid}
+.dense .wrap{padding-top:4mm}.dense td{padding:.5mm 3mm}.dense .foot{margin:1mm 14mm 0;padding-bottom:3mm}.dense .tile .n{display:none}.dense .tile{padding:2mm 4mm}.dense .areas{gap:1.2mm}.dense .areas span{padding:.5mm 3mm}.dense .band{padding:6mm 14mm 5mm}.dense .tiles{margin-top:3.5mm}.dense .enc{line-height:1.3;font-size:11pt}.dense .hl{line-height:1.3}.dense .tile .l,.dense .tile .n{margin-top:.3mm}.dense h2{margin:3.5mm 0 1.5mm}.dense .enc{margin-top:3.5mm;padding:3mm 5mm}
+.dense .tile .v{font-size:18pt}.dense .tiles{margin-bottom:0}.dense .agent{padding:3mm 5mm}.dense .band{padding:7mm 14mm 6mm}
+.tight .band img{width:15mm;height:15mm}.tight .band{padding:4mm 14mm 3.5mm}.tight .agent{padding:2mm 5mm}.tight .tile .v{font-size:15pt}.tight .tile{padding:1.4mm 4mm}.tight .chip{padding:.3mm 2.4mm}.tight .hl{font-size:8pt}.tight h2{margin:2.5mm 0 1mm}.tight .wrap{padding-top:3mm}
+.cert p{text-wrap:balance}
 .empty{background:#fff;border:.4mm dashed var(--n20);border-radius:3mm;padding:6mm;text-align:center;color:var(--n60)}
 .cert{padding:12mm;height:100%}
 .cert .frame{height:100%;border:2mm solid var(--navy);outline:1.2mm solid var(--yellow);outline-offset:-4.5mm;border-radius:5mm;background:#fff;text-align:center;padding:16mm 14mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5mm}
@@ -154,7 +164,7 @@ export function agentReportHtml({ lang, agent, attempts, base, now = Date.now(),
   const org = event ? event[`organizer_${lang}`] : '';
   const tile = (i, v) => `<div class="tile"><div class="v">${v}</div><div class="l">${t.tiles[i]}</div><div class="n">${t.tilesNote[i]}</div></div>`;
   return `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${esc(agent.id)}</title><style>${CSS(fonts)}</style></head><body>
-<section class="page">
+<section class="page flow${sum.missions.length > 6 ? ' dense' : ''}${sum.missions.length > 9 ? ' tight' : ''}">
  <div class="band"><img src="${mark}" alt=""><div><div class="brand2">${t.brand2}</div><h1>${t.reportTitle}</h1><div class="sub">${esc(evName)} · ${esc(org)}</div></div></div>
  <div class="wrap">
   <div class="agent"><div><div class="lbl">${t.agent}</div><div class="id">${esc(agent.id)}</div></div>

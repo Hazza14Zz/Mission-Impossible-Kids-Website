@@ -147,7 +147,7 @@ export const STRINGS = {
   ss_title: s('رحلتك في المهمات', 'Your mission history'), ss_note: s('تظهر هنا المهمات التي لعبتها فعلًا فقط.', 'Only missions you actually played appear here.'),
   ss_empty: s('لم تلعب أي مهمة بعد.', 'No missions played yet.'), ss_more: s('العب مهمة أخرى', 'Play another mission'), ss_finish: s('أنهِ واستلم التقرير', 'Finish & get report'),
   rp_played: s('مهمات خاضها', 'Missions played'), rp_completed: s('مهمات أنجزها', 'Missions completed'), rp_unsuccessful: s('محاولات لم تكتمل', 'Unsuccessful attempts'), rp_time: s('وقت النشاط', 'Activity time'),
-  rp_title: s('تقرير العميل', 'Agent report'), rp_generating: s('نجهّز التقرير…', 'Preparing the report…'), rp_none: s('لا يوجد تقرير بعد.', 'No report yet.'), rp_make: s('إنشاء التقرير', 'Create report'), rp_both: s('اللغتان معًا', 'Both languages'),
+  rp_title: s('تقرير العميل', 'Agent report'), rp_generating: s('نجهّز التقرير…', 'Preparing the report…'), rp_none: s('لا يوجد تقرير بعد.', 'No report yet.'), rp_make: s('إنشاء التقرير', 'Create report'), rp_both: s('اللغتان معًا', 'Both languages'), rp_both_short: s('كلاهما', 'Both'), rp_langs: s('لغة التقرير', 'Report language'),
   rp_download: s('تنزيل التقرير', 'Download report'), rp_next_agent: s('العميل التالي', 'Next agent'),
   em_title: s('إرسال التقرير إلى ولي الأمر', 'Send the report to a parent'), em_voluntary: s('اختياري. لا يلزم بريد للمشاركة، ويمكن تنزيل التقرير مباشرة.', 'Optional. No e-mail is needed to take part, and the report can be downloaded straight away.'),
   em_addr: s('بريد ولي الأمر', 'Parent or guardian e-mail'), em_addr2: s('أعد كتابة البريد', 'Confirm e-mail'), em_lang: s('لغة التقرير', 'Report language'),
