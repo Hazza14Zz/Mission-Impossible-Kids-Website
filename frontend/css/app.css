@@ -434,3 +434,11 @@ fieldset label{display:grid;gap:.15rem;font-weight:700;font-size:.98rem}fieldset
 .pf-row .btn{padding:.35rem .9rem;font-size:1.05rem;min-height:0}.prefsscr h1{margin:0;font-size:1.8rem}.prefsscr .hint{margin:0}
 
 .agent-name{font-family:var(--disp);font-weight:800;color:#fff;font-size:1.15rem;max-width:11rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- on-screen keyboard */
+.nick-row{display:flex;gap:.6rem}.nick-row .field{flex:1}.nick-row .btn{min-width:4rem;font-size:1.6rem}
+.osk{display:grid;gap:.45rem}.osk-text{background:#fff;border:.2rem solid var(--navy3);border-radius:1rem;min-height:3.4rem;padding:.4rem 1rem;font-size:1.8rem;font-weight:700;display:flex;align-items:center}
+.osk-row{display:flex;gap:.4rem;justify-content:center}
+.osk-k{min-width:3.6rem;height:3.4rem;border:.18rem solid var(--navy3);background:#E2E8F0;color:var(--navy);border-radius:.8rem;font-size:1.6rem;font-weight:700;box-shadow:0 .2rem 0 #8B98AB}
+.osk-k.wide{min-width:5.2rem;font-size:1.2rem}.osk-k.space{flex:1;font-size:1.1rem}.osk-k.on{background:var(--yellow)}
+.osk-k:active{transform:translateY(.15rem);box-shadow:none}

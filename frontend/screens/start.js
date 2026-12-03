@@ -20,7 +20,7 @@ export default function start(root, { sc, go }) {
       </div>
       <div class="nick">
         <h3>${T('nick_toggle')}</h3>
-        <div class="nick-body"><input class="field" id="nick" maxlength="30" autocomplete="off" ${A('placeholder', 'nick_placeholder')}>
+        <div class="nick-body"><div class="nick-row"><input class="field" id="nick" maxlength="30" autocomplete="off" data-osk ${A('placeholder', 'nick_placeholder')}><button type="button" class="btn blue small" id="kbd" ${A('aria-label', 'nick_kbd')}>⌨</button></div>
         <label class="chk"><input type="checkbox" id="guardian"> <span>${T('guardian_ok')}</span></label></div>
       </div>
       <button class="btn yellow xl" id="create">${T('create_agent')}</button>
@@ -40,6 +40,7 @@ export default function start(root, { sc, go }) {
   sc.delegate(root, 'click', '[data-level]', (e, b) => { level = b.dataset.level; sfx.click(); paint(); });
   sc.delegate(root, 'click', '#count button', (e, b) => { target = b.dataset.n === 'free' ? null : +b.dataset.n; sfx.click(); paint(); });
   const g = root.querySelector('#guardian'), nick = root.querySelector('#nick');
+  sc.on(root.querySelector('#kbd'), 'click', () => import('/js/osk.js').then((m) => m.openKeyboard(nick)));
   sc.on(nick, 'input', () => { if (nick.value.trim() && !g.checked) g.closest('.chk').classList.add('need'); });
   sc.on(g, 'change', () => g.closest('.chk').classList.remove('need'));
   sc.on(root.querySelector('#create'), 'click', async () => {

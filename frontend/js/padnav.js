@@ -46,6 +46,7 @@ function move(dir) {
 function press() {
   const list = items(); const c = cur(list);
   if (!c) return focus(primary(list));
+  if (c.matches('input[data-osk]')) return import('/js/osk.js').then((m) => m.openKeyboard(c));   // no physical keyboard on a pad
   if (c.matches('input[type=text], input:not([type]), input[type=number]')) return c.focus();
   c.click();
 }

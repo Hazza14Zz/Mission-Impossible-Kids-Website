@@ -48,6 +48,7 @@ export const STRINGS = {
   level_hint: s('الأعمار تقريبية ويمكن تغيير المستوى في أي وقت.', 'Ages are only a guide. You can change the level any time.'),
   how_many: s('عدد المهمات', 'Number of missions'),
   nick_toggle: s('اسم اللاعب', 'Player name'), guardian_ok: s('وافق ولي الأمر على كتابة الاسم في التقرير', 'A parent agrees to the name being used in the report'), nick_placeholder: s('اكتب اسم اللاعب (اختياري)', 'Type the player’s name (optional)'),
+  osk_title: s('لوحة المفاتيح', 'Keyboard'), osk_done: s('تم', 'Done'), osk_space: s('مسافة', 'space'), nick_kbd: s('لوحة المفاتيح', 'On-screen keyboard'),
   nick_need_ok: s('أكّد موافقة ولي الأمر لحفظ الاسم، أو امسح الاسم', 'Tick the parent’s agreement to save the name, or clear the name'),
   create_agent: s('أنشئ العميل', 'Create agent'), agent_ready: s('عميلك جاهز!', 'Your agent is ready!'), agent_ready_text: s('هذا رمزك السري. هيا ندوّر العجلة!', 'This is your secret ID. Let’s spin the wheel!'),
   resume_title: s('عميل موجود', 'Returning agent'), resume_text: s('اكتب رقم العميل لمتابعة مهماته.', 'Type the agent number to continue.'), resume_btn: s('متابعة', 'Continue'),
