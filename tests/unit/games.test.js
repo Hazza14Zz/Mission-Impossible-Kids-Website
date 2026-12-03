@@ -134,13 +134,13 @@ test('sound detective: target always among four distinct options, no immediate r
   }
 });
 test('wheel: pointer alignment for every segment and rotation jitter', () => {
-  assert.equal(MISSIONS.length, 10);
-  for (let idx = 0; idx < 10; idx++) for (const j of [0, 0.25, 0.5, 0.75, 1]) for (const cur of [0, 123.4, 999]) {
+  assert.equal(MISSIONS.length, 7);
+  for (let idx = 0; idx < MISSIONS.length; idx++) for (const j of [0, 0.25, 0.5, 0.75, 1]) for (const cur of [0, 123.4, 999]) {
     const r = finalRotation(cur, idx, 5, j);
     assert.equal(segmentAtPointer(r), idx, `seg ${idx} jitter ${j} from ${cur}`);
     assert.ok(r >= cur + 5 * 360 - 0.01);
   }
-  assert.equal(STEP, 36);
+  assert.equal(STEP, 360 / 7);
 });
 test('wheel: eligibility honours disabled, completed and team rules', () => {
   const ids = (o) => eligible(o).map((m) => m.id);
@@ -159,5 +159,5 @@ test('wheel: eligibility honours disabled, completed and team rules', () => {
   assert.ok(chooseMission({ completed: all.filter((i) => i !== 'dual') }));   // all done -> repeats allowed
   const seen = new Set();
   for (let n = 0; n < 2000; n++) seen.add(chooseMission({ teammate: true }, mulberry32(n)).id);
-  assert.equal(seen.size, 10);
+  assert.equal(seen.size, MISSIONS.length);
 });

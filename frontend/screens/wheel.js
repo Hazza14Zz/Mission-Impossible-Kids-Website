@@ -1,7 +1,7 @@
 import { T, A, t, tn, getLang } from '/js/i18n.js';
 import { S, doneIds, summary, targetReached, partnerId } from '/js/state.js';
 import { icon, ICONS } from '/js/icons.js';
-import { requireVolunteer, toast, confetti } from '/js/ui.js';
+import { toast, confetti } from '/js/ui.js';
 import { sfx } from '/js/audio.js';
 import { MISSIONS, MISSION_BY_ID } from '/games/missions.js';
 import { STEP, segmentAtPointer, finalRotation, chooseMission, eligible } from '/games/wheel.js';
@@ -92,7 +92,6 @@ export default function wheel(root, { sc, go }) {
   sc.delegate(root, 'click', '#finish', () => go('session'));
   sc.delegate(root, 'click', '#direct', async () => {
     if (spinning) return;
-    if (!(await requireVolunteer())) return;
     const { modal } = await import('/js/ui.js');
     const unav = unavailSet();
     const res = await modal({

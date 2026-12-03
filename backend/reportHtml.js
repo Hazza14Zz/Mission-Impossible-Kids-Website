@@ -146,7 +146,7 @@ function dateText(lang, ts) {
 }
 export function agentReportHtml({ lang, agent, attempts, base, now = Date.now(), event }) {
   const t = T[lang], dir = lang === 'ar' ? 'rtl' : 'ltr';
-  const sum = agentSummary(attempts);
+  const sum = agentSummary(attempts.filter((a) => MISSION_BY_ID[a.mission_id]));   // games removed from the booth are left out
   const fonts = `${base}/assets/fonts`, mark = `${base}/assets/images/logo_wheel_mark.svg`;
   const rows = sum.missions
     .sort((a, b) => MISSION_BY_ID[a.mission_id].n - MISSION_BY_ID[b.mission_id].n)

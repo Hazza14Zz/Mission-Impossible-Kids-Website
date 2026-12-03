@@ -13,7 +13,7 @@ const pad = (index, ax = [0, 0], btn = -1) => ({ index, connected: true, id: ID,
 const push = (arr) => page.evaluate((a) => window.__miPush(a), arr);
 const tap = async (btn) => { await push([pad(0, [0, 0], btn), pad(1)]); await sleep(120); await push([pad(0), pad(1)]); await sleep(250); };
 const hash = () => page.evaluate(() => location.hash);
-const focused = () => page.evaluate(() => { const a = document.activeElement; return a ? (a.id || a.dataset.act || a.className || a.tagName) : null; });
+const focused = () => page.evaluate(() => { const a = document.activeElement; return a ? (a.id || a.dataset.act || a.dataset.pick || a.className || a.tagName) : null; });
 
 await page.cdp('Network.enable'); await page.cdp('Network.clearBrowserCache');
 await page.evaluate(() => { localStorage.removeItem('mi.ctrl'); localStorage.removeItem('mi.team'); location.hash = '#/'; location.reload(); });

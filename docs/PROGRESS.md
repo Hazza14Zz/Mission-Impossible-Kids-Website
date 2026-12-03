@@ -71,3 +71,8 @@ Follow-up user instructions after the first prompt:
 - English privacy note no longer says "we do not ask for a child's name" (the name is optional with parent agreement).
 - EXE rebuilt 3 Dec 18:36 with all of the above (self-test + padnav + review_fixes pass on the EXE).
 - Game-logic review fixes (3 Dec): Glitch "Shape helper" no longer leaves an old countdown running (it could auto-fail later questions); Sound's volunteer "show the sound" works with a pad's A (shows 3 s); Memory seconds clamped 2..30; Dual Control "no timers" now really has no time limit; hard-level robot chaser waits 2 s after GO; detective hint tells pad users to pick an answer from the buttons; a dialog on top of Dual Control (e.g. "leave the mission?") is always pad-driven. Check: tests/e2e/review_fixes.mjs (Glitch timer case only exercised on a level without a timer).
+
+## 3 Dec 2026 (evening): 7 missions, fresh data
+- Removed from the booth: Impossible Tower, Mini Engineer, Sound Detective (games/missions.js now lists 7; backend still accepts the old ids; reports skip them). The spin wheel stays the main way to get a mission (7 segments); "Choose a mission" no longer needs the volunteer PIN.
+- Event data reset (42 test agents, 19 attempts, 18 reports, 3 e-mail jobs) with a backup in %LOCALAPPDATA%\MissionImpossible\backups\before_reset_2026-12-03T15-48-*.db; settings, Brevo key and PIN kept. First child = AGENT-0001.
+- EXE rebuilt; desktop shortcut renamed "Mission Impossible". Tests on the EXE: tests/e2e/wheel7_desktop.mjs 5/5 (ar+en), padnav 11/11, unit 56/56.
