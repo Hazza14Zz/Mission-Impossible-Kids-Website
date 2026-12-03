@@ -14,6 +14,7 @@ export const DRAG = 2.2;          // coasting deceleration (units/s^2): speed is
 export const REVERSE_RANGE = 8;   // the car can back up at most this far behind its best position
 export const CATCH_DIST = 2.8;    // security robot catches the car inside this gap
 export const CHASER_LEAD = 16;    // robot starts this far behind
+export const CHASER_DELAY = 2;    // seconds after GO before the robot starts moving (time for kids to react)
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -91,7 +92,7 @@ export function step(s, course, input, dt = DT) {
   }
   // chaser robot
   if (course.chaser) {
-    s.chaserY += P.vc * dt;
+    if (s.t > CHASER_DELAY) s.chaserY += P.vc * dt;
     if (s.y - s.chaserY < CATCH_DIST) { s.status = 'lost'; s.cause = 'caught'; return s; }
   }
   const hit = hitsObstacle(s, course);

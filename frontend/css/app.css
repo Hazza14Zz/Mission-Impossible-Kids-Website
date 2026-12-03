@@ -442,14 +442,3 @@ fieldset label{display:grid;gap:.15rem;font-weight:700;font-size:.98rem}fieldset
 .osk-k{min-width:3.6rem;height:3.4rem;border:.18rem solid var(--navy3);background:#E2E8F0;color:var(--navy);border-radius:.8rem;font-size:1.6rem;font-weight:700;box-shadow:0 .2rem 0 #8B98AB}
 .osk-k.wide{min-width:5.2rem;font-size:1.2rem}.osk-k.space{flex:1;font-size:1.1rem}.osk-k.on{background:var(--yellow)}
 .osk-k:active{transform:translateY(.15rem);box-shadow:none}
-
-/* ---------- play with your phone (QR) */
-.qr{display:block;background:#fff;border-radius:.6rem;width:8rem;height:8rem;image-rendering:pixelated}.qr.big{width:19rem;height:19rem}.qr.indrop{width:11rem;height:11rem}
-.phbtn{display:inline-flex;align-items:center;gap:.3rem}.phbtn b{font-size:.95rem}.phbtn.live{background:var(--green);color:#fff}
-.phcard{position:absolute;inset-inline-start:1.5rem;bottom:1.5rem;display:grid;justify-items:center;gap:.35rem;width:11rem;padding:.8rem;background:#fff;color:var(--navy);border:.25rem solid var(--yellow);border-radius:1.2rem;font-size:1rem;line-height:1.3;z-index:3}
-.phcard[hidden]{display:none}.phcard .qr{width:8.6rem;height:8.6rem}.phcard span{font-weight:700;color:#15803D}
-.phsheet{display:flex;gap:1.5rem;align-items:center}.phtext{display:grid;gap:.5rem;min-width:0}.phtext p{margin:0}.phtext ul{margin:0;padding-inline-start:1.1rem;font-size:.95rem}
-.phurl{font-weight:800;font-size:1.1rem;overflow-wrap:anywhere;background:#E2E8F0;border-radius:.6rem;padding:.3rem .6rem}
-.phchips{display:flex;flex-wrap:wrap;gap:.4rem}.phchip{background:#E2E8F0;border-radius:2rem;padding:.2rem .8rem;font-weight:700}.phchip.on{background:#DCFCE7;color:#15803D}.phchip.off{background:#FFE4D6;color:#9A3412}
-#phonedrop{position:fixed;left:1rem;bottom:1rem;z-index:60;display:flex;align-items:center;gap:.8rem;background:#fff;color:var(--navy);border:.3rem solid var(--orange);border-radius:1.2rem;padding:.7rem .9rem;box-shadow:0 .5rem 1.5rem rgba(0,0,0,.5);max-width:26rem}
-#phonedrop .qr{width:7.5rem;height:7.5rem}#phonedrop div{display:grid;gap:.2rem}#phonedrop button{align-self:flex-start;border:0;background:#E2E8F0;border-radius:.6rem;width:2rem;height:2rem;font-weight:800;color:var(--navy)}

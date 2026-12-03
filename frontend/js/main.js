@@ -5,7 +5,6 @@ import { api, post } from './api.js';
 import { modal, requireVolunteer, toast } from './ui.js';
 import { sfx } from './audio.js';
 import { startPadNav } from './padnav.js';
-import { phones, phoneCount, showPhones, startPhones } from './phone.js';
 
 initLang();
 const app = $('#app'), top = $('#topbar');
@@ -86,7 +85,6 @@ function renderTop() {
       <button class="tbtn navbtn home" data-act="home">🏠 <b>${T('home_btn')}</b></button>` : ''}
       ${S.test ? `<span class="testflag">${T('test_mode')}</span>` : ''}
       <button class="tbtn" data-act="lang" ${A('aria-label', 'toggle_lang')}><b>${getLang() === 'ar' ? 'EN' : 'عربي'}</b></button>
-      ${phones.info ? `<button class="tbtn phbtn ${phoneCount() ? 'live' : ''}" data-act="phone" ${A('aria-label', 'ph_title')}>📱<b>${phoneCount() || 'QR'}</b></button>` : ''}
       <button class="tbtn" data-act="prefs" ${A('aria-label', 'prefs_title')}>⚙</button>
       <button class="tbtn" data-act="vol" ${A('aria-label', 'volunteer')}>🔒</button>
       <button class="tbtn" data-act="fs" ${A('aria-label', 'fullscreen')}>⛶</button>
@@ -99,7 +97,6 @@ top.addEventListener('click', async (e) => {
   if (b.dataset.act === 'home') go('');
   if (b.dataset.act === 'back') goBack();
   if (b.dataset.act === 'prefs') go('prefs');
-  if (b.dataset.act === 'phone') showPhones();
   if (b.dataset.act === 'vol') { if (await requireVolunteer()) go('volunteer'); }
   if (b.dataset.act === 'fs') toggleFs();
 });
@@ -108,7 +105,6 @@ export function toggleFs() {
 }
 onLang(() => renderTop());
 bus.addEventListener('agent', renderTop);
-phones.bus.addEventListener('change', renderTop);
 window.addEventListener('mi:locked', () => { S.authed = false; });
 document.addEventListener('keydown', (e) => { if (e.key === 'F11') { e.preventDefault(); toggleFs(); } });
 
@@ -138,5 +134,4 @@ async function recoverInterrupted() {
   if (S.settings.fullscreen === false) { /* volunteer opted out of fullscreen prompts */ }
   render();
   startPadNav();
-  startPhones();
 })();

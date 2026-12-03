@@ -7,7 +7,7 @@ import { makeRound, MEMORY_CONFIG, MEMORY_NAMES } from '/games/memory.js';
 export default function mount(root, ctx) {
   const { sc, level, clock } = ctx;
   const cfg = MEMORY_CONFIG[level];
-  const secs = ctx.settings.memory_seconds?.[level] ?? cfg.seconds;
+  const secs = Math.max(2, Math.min(30, +ctx.settings.memory_seconds?.[level] || cfg.seconds));
   let r = 0, correct = 0, wrong = 0, locked = false, log = [];
   const cell = (o, extra = '') => `<div class="mem-obj ${extra}" data-o="${o}">${art(o)}<small>${MEMORY_NAMES[o][getLang()]}</small></div>`;
   const grid = (cols, items) => `<div class="mem-grid" style="--cols:${cols}">${items}</div>`;

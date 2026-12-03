@@ -39,7 +39,7 @@ export const STRINGS = {
      <p>إذا رغبتم باستلام التقرير بالبريد الإلكتروني فاكتبوا عنوانكم بأنفسكم ووافقوا صراحةً. تُعالج خدمة Brevo عنوان البريد وملف التقرير المرفق لغرض التسليم فقط، ولا نضيفكم إلى أي قائمة تسويقية.</p>
      <p>نحتفظ بعنوان البريد مدة قصيرة فقط لإتمام الإرسال وإعادة المحاولة ثم يُحذف، وتبقى إحصاءات الفعالية العامة مجهولة الهوية. يمكنكم تنزيل التقرير دون إدخال بريد.</p>
      <p>يُستخدم هذا الركن بعد موافقة المدرسة، وهذا الإشعار تعريف مبسّط ولا يُعد شهادة امتثال قانوني.</p>`,
-    `<p>We do not ask for a child's name, age, photo or phone number. Each child gets an anonymous agent ID such as AGENT-0001. The player's name is optional and is saved only with a parent's agreement; it appears only on that child's own report.</p>
+    `<p>We do not ask for a child's age, photo or phone number. Each child gets an anonymous agent ID such as AGENT-0001. The player's name is optional and is saved only with a parent's agreement; it appears only on that child's own report.</p>
      <p>There is no camera, no microphone, no advertising, no behavioural tracking and no leaderboard that names children.</p>
      <p>If you want the report by e-mail, you type your own address and agree explicitly. Brevo processes the e-mail address and the attached report only to deliver it, and we never add you to a marketing list.</p>
      <p>The address is kept only briefly to finish sending and retry, then deleted. Event-wide statistics stay anonymous. You can download the report without giving an e-mail address.</p>
@@ -100,7 +100,7 @@ export const STRINGS = {
   sec_rule_numbers: s('كل رقم هو ترتيب الحرف في الأبجدية: 1 هو أول حرف.', 'Each number is the letter’s place in the alphabet: 1 is the first letter.'),
   sec_rule_shift: s('كل حرف استُبدل بالحرف الذي بعده. اكتب الحرف الذي قبله.', 'Every letter was swapped for the NEXT one. Write the letter just BEFORE it.'),
   // ---------- detective
-  det_question: s('ما الخطأ في هذه الصورة؟', 'What is wrong with this picture?'), det_tap: s('مرّر العدسة على الصورة، أو اضغط على المكان المشبوه.', 'Move the magnifier over the picture, or tap the suspicious spot.'),
+  det_question: s('ما الخطأ في هذه الصورة؟', 'What is wrong with this picture?'), det_tap: s('مرّر العدسة على الصورة، أو اضغط على المكان المشبوه. بالمقبض: اختر الجواب من الأزرار.', 'Move the magnifier over the picture, or tap the suspicious spot. With a controller: pick an answer from the buttons.'),
   det_right: s('أحسنت!', 'Great spotting!'), det_oops: s('ليس تمامًا.', 'Not quite.'),
   det_edu: s('الذكاء الاصطناعي يصنع صورًا مبهرة لكنه قد يخطئ. وجود خطأ في الصورة وحده لا يثبت أنها من الذكاء الاصطناعي.', 'Artificial intelligence can make impressive pictures, but it can make mistakes. A mistake in a picture does not prove by itself that AI made it.'),
   // ---------- memory
@@ -184,14 +184,6 @@ export const STRINGS = {
   pf_on: s('مفعّل', 'On'), pf_off: s('متوقف', 'Off'), pf_fs: s('ملء الشاشة', 'Fullscreen'), pf_pads: s('إعداد أيدي التحكم', 'Set up controllers'),
   pf_event: s('إعدادات الفعالية (للمتطوع)', 'Event settings (volunteer)'), pf_reset: s('إعادة الإعدادات الافتراضية', 'Restore defaults'), pf_test: s('جرّب الصوت', 'Test sound'),
   pf_hint: s('تُحفظ هذه الإعدادات على هذا الجهاز فقط. تنقّل بيد التحكم بالأسهم و A.', 'These are saved on this device only. Use the D-pad and A on a controller.'),
-  // ---------- phone as controller
-  ph_title: s('العب بهاتفك', 'Play with your phone'), ph_card: s('امسح لتلعب بهاتفك', 'Scan to play with your phone'), ph_scan: s('امسح الرمز بكاميرا الهاتف', 'Scan the code with the phone camera'),
-  ph_on: s('متصل', 'connected'), ph_off: s('انقطع', 'dropped'), ph_none: s('لا يوجد هاتف متصل بعد', 'No phone connected yet'), ph_count: s('هواتف متصلة: {n}', 'Phones connected: {n}'),
-  ph_reset: s('فصل كل الهواتف ورمز جديد', 'Disconnect all, new code'), ph_lost: s('انقطع الهاتف', 'Phone disconnected'), ph_rescan: s('أعد مسح الرمز للمتابعة', 'Scan the code again to continue'),
-  ph_tip_wifi: s('الهاتف والكمبيوتر على نفس شبكة الواي فاي', 'Phone and computer must be on the same Wi-Fi'),
-  ph_tip_fw: s('إذا لم تفتح الصفحة: شغّل ملف ALLOW_PHONE_CONTROLLER.bat مرة واحدة', 'Page not opening? Run ALLOW_PHONE_CONTROLLER.bat once'),
-  ph_tip_hotspot: s('شبكات المدارس قد تمنع الاتصال: استخدم نقطة اتصال من هاتف', 'School Wi-Fi may block it: use a phone hotspot'),
-  ph_nonet: s('الكمبيوتر غير متصل بأي شبكة. صِله بالواي فاي أو بنقطة اتصال.', 'This computer is on no network. Connect it to Wi-Fi or a hotspot.'),
   // ---------- settings
   se_title: s('إعدادات الفعالية', 'Event settings'), se_event: s('الفعالية', 'Event'), se_name_ar: s('اسم الفعالية (عربي)', 'Event name (Arabic)'), se_name_en: s('اسم الفعالية (إنجليزي)', 'Event name (English)'),
   se_org_ar: s('الجهة المنظمة (عربي)', 'Organizer (Arabic)'), se_org_en: s('الجهة المنظمة (إنجليزي)', 'Organizer (English)'), se_date: s('تاريخ الفعالية', 'Event date'),

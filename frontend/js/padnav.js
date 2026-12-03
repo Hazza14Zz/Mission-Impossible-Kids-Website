@@ -20,7 +20,7 @@ function scopeRoot() {
 }
 const items = () => [...scopeRoot().querySelectorAll(SEL)].filter(visible);
 function primary(list) {
-  const body = list.filter((e) => !e.closest('.gamebar, #topbar, .phcard'));   // never start on Home/Exit
+  const body = list.filter((e) => !e.closest('.gamebar, #topbar'));   // never start on Home/Exit
   return body.find((e) => e.matches('.btn.yellow, .btn.green')) || body.find((e) => e.closest('#app')) || body[0] || list[0];
 }
 function cur(list) { const a = document.activeElement; return list.includes(a) ? a : null; }
@@ -64,6 +64,7 @@ function back() {
   b && b.click();
 }
 function suspended() {
+  if (scopeRoot() !== document) return false;                       // a dialog on top is always pad-driven
   const h = location.hash;
   if (/^#\/controllers/.test(h)) return true;                       // that screen listens to raw button presses itself
   const d = window.__dual;

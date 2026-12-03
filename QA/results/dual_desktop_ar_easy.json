@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T05:55:32.984Z",
+  "at": "2026-12-03T15:27:47.951Z",
   "lang": "ar",
   "level": "easy",
   "rows": [
@@ -16,7 +16,7 @@
       "ok": true,
       "status": "won",
       "cause": "finish",
-      "t": 21.17499999999912,
+      "t": 21.141666666665788,
       "fps": 60,
       "realSeconds": 21
     },
@@ -35,7 +35,7 @@
     {
       "name": "partner agent sees the SAME shared team attempt",
       "ok": true,
-      "partner": "AGENT-0022",
+      "partner": "AGENT-0003",
       "same": true
     },
     {

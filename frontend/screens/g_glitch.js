@@ -19,6 +19,7 @@ export default function mount(root, ctx) {
   const word = (name) => INKS[name][lang];
   function question() {
     const q = qs[i]; locked = false;
+    qTimer && sc.clear(qTimer); qTimer = null;        // a redraw (Shape helper) must not leave the old countdown running
     const useTimer = cfg.timer && !ctx.noTimers;
     root.innerHTML = `
     <div class="glitch">
@@ -33,7 +34,7 @@ export default function mount(root, ctx) {
       <div class="gl-ans">${q.options.map((o) => `<button class="ansbtn" data-o="${o}" style="--ink:${inkHex(o)}">
         ${helper || mode === 'match' ? colorShape(INKS[o].shape, '#F8FAFC', 'mini') : ''}${mode === 'read' ? `<span lang="${lang}">${word(o)}</span>` : ''}</button>`).join('')}</div>
     </div>`;
-    root.querySelector('#helper').onclick = () => { helper = !helper; question_redraw(); };
+    root.querySelector('#helper').onclick = () => { if (locked) return; helper = !helper; question_redraw(); };
     root.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => answer(b.dataset.o, b)));
     if (useTimer) {
       const bar = root.querySelector('#tbar'); let t0 = 0, elapsed = 0, last = performance.now();

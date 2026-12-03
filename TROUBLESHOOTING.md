@@ -18,11 +18,7 @@ Normal start: double-click `START_DESKTOP_APP.bat` (or `MissionImpossible.exe` i
 
 Where things are: data `%LOCALAPPDATA%\MissionImpossible\` · logs `...\logs\` · backups `...\backups\` · exports `...\exports\` · downloaded reports `Downloads\Mission Impossible\`.
 
-## Phone as controller (QR code) · الهاتف كيد تحكم
-1. Phone and computer must be on the **same** Wi-Fi / hotspot. School or venue Wi-Fi often blocks devices from seeing each other: use a phone hotspot.
-2. Page never opens: double-click `ALLOW_PHONE_CONTROLLER.bat` once and accept the administrator prompt (opens TCP 4180 to the local network only).
-   If Windows once asked about Python / MissionImpossible and "Cancel" was pressed, remove that **Block** rule in "Windows Defender Firewall > Inbound rules".
-3. Computer changed network: close the QR window and open it again; the code updates by itself within a few seconds.
-4. Phone dropped: a QR card appears in the corner. Scan again (or just reopen the page); it returns as the same player number within 60 seconds.
-5. Keep the phone screen on (set auto-lock to a long time) and hold it sideways.
-6. Volunteer PIN and parent e-mail are still typed on the computer.
+## Phone controller (removed)
+The phone-as-controller feature was removed on 3 Dec 2026 because physical controllers are available.
+If `ALLOW_PHONE_CONTROLLER.bat` was ever run on this PC, remove its firewall rule (admin prompt):
+`netsh advfirewall firewall delete rule name="MissionImpossible Phone Controller"`

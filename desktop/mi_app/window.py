@@ -21,7 +21,6 @@ from PySide6.QtWidgets import (QApplication, QDialog, QHBoxLayout, QInputDialog,
 from . import paths
 from .backend import Backend, BackendError
 from .pdfservice import PdfRenderer, PdfService
-from .phonepad import PhoneServer
 from .xinput import XInputAdapter
 
 log = logging.getLogger("mi.window")
@@ -95,15 +94,6 @@ class Bridge(QObject):
     @Slot(bool, result=bool)
     def setFullscreen(self, on):
         return self.shell.win.set_fullscreen(on)
-
-    @Slot(result=str)
-    def phoneInfo(self):
-        return self.shell.phone_info()
-
-    @Slot()
-    def phoneReset(self):
-        if self.shell.phones:
-            self.shell.phones.reset()
 
     @Slot(result=str)
     def appInfo(self):
@@ -264,9 +254,6 @@ class Shell:
         self.args, self.data = args, data
         self.splash: Splash | None = None
         self.adapter = XInputAdapter()
-        self.phones: PhoneServer | None = None
-        self._pads_sent = None
-        self._phones_sent = None
         self.renderer = self.pdf = None
         self.backend = Backend(data, port=args.port)
         self.win: MainWindow | None = None
@@ -355,7 +342,6 @@ class Shell:
         self.win.activateWindow()
         self.splash.step(100, "جاهز", "Ready")
         QTimer.singleShot(350, self.splash.close)
-        self.start_phones()
         self.start_monitors()
 
     def settings_fullscreen(self) -> bool:
@@ -375,45 +361,13 @@ class Shell:
         self._pad = QTimer(self.win)                      # controller polling (native XInput) at ~125 Hz
         self._pad.setTimerType(Qt.TimerType.PreciseTimer)
         self._pad.timeout.connect(self._poll_pads)
-        if self.adapter.available or self.phones:
+        if self.adapter.available:
             self._pad.start(8)
-        self._phone_timer = QTimer(self.win)              # tells the page who is connected and the current QR address
-        self._phone_timer.timeout.connect(self.push_phones)
-        if self.phones:
-            self._phone_timer.start(700)
 
     def _poll_pads(self):
-        pads = [p for p in self.adapter.poll() if p["connected"]] if self.adapter.available else []
-        if self.phones:
-            pads += self.phones.hub.pads(taken={p["index"] for p in pads})
-        s = json.dumps(pads, separators=(",", ":"))
-        if s != self._pads_sent:
-            self._pads_sent = s
+        s = self.adapter.poll_json_if_changed()
+        if s is not None:
             self.win.view.page().runJavaScript(f"window.__miPush&&window.__miPush({s})")
-
-    # ---------- phones as controllers (QR code)
-    def start_phones(self):
-        if self.phones:
-            return
-        try:
-            server = PhoneServer(paths.phone_dir(), self.data)
-            if server.start():
-                self.phones = server
-        except Exception:
-            log.exception("phone controller unavailable")
-        self.win.view.page().loadFinished.connect(self._page_reloaded)
-
-    def _page_reloaded(self, _ok):
-        self._pads_sent = self._phones_sent = None        # a fresh page knows nothing yet
-
-    def phone_info(self) -> str:
-        return json.dumps(self.phones.info() if self.phones else None)
-
-    def push_phones(self):
-        s = self.phone_info()
-        if s != self._phones_sent:
-            self._phones_sent = s
-            self.win.view.page().runJavaScript(f"window.dispatchEvent(new CustomEvent('mi-phones',{{detail:{s}}}))")
 
     def _check_backend(self):
         if self.restarting:
@@ -459,8 +413,6 @@ class Shell:
     # ---------- shutdown
     def shutdown(self):
         try:
-            if self.phones:
-                self.phones.stop()
             if self.pdf:
                 self.pdf.stop()
         finally:

@@ -47,8 +47,3 @@ def icon_path() -> Path | None:
 
 def inject_dir() -> Path:
     return (resource_root().parent / "desktop_inject") if FROZEN else Path(__file__).resolve().parents[1] / "inject"
-
-
-def phone_dir() -> Path:
-    """Static files of the phone controller page."""
-    return (resource_root().parent / "desktop_phone") if FROZEN else Path(__file__).resolve().parents[1] / "phone"

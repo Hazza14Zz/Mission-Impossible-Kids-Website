@@ -4,7 +4,6 @@ import { S, prefs, eff, applySettingsToDom } from '/js/state.js';
 import { sfx } from '/js/audio.js';
 import { requireVolunteer } from '/js/ui.js';
 import { toggleFs } from '/js/main.js';
-import { phones, showPhones } from '/js/phone.js';
 
 export default function mount(root, { sc, go }) {
   const draw = () => {
@@ -21,7 +20,6 @@ export default function mount(root, { sc, go }) {
         ${sw('no_timers', 'pf_timers', !!eff('no_timers'))}
         <div class="pf-row"><span>${T('pf_padspeed')}</span><span class="pf-step">${['slow', 'normal', 'fast'].map((k) => `<button class="btn ${spd === k ? 'yellow' : 'ghost-dark'}" data-speed="${k}">${T({ slow: 'pf_slow', normal: 'pf_normal', fast: 'pf_fast' }[k])}</button>`).join('')}</span></div>
         <div class="pf-row"><span>${T('pf_fs')}</span><button class="btn pf-t" data-a="fs">⛶</button></div>
-        ${phones.info ? `<div class="pf-row"><span>${T('ph_title')}</span><button class="btn pf-t" data-a="phone">📱</button></div>` : ''}
         <div class="pf-row"><span>${T('pf_pads')}</span><button class="btn pf-t" data-a="pads">🎮</button></div>
       </div>
       <p class="hint">${T('pf_hint')}</p>
@@ -39,7 +37,6 @@ export default function mount(root, { sc, go }) {
     if (d.a === 'vtest') return sfx.win();
     if (d.a === 'lang') return toggleLang();
     if (d.a === 'fs') return toggleFs();
-    if (d.a === 'phone') return showPhones();
     if (d.a === 'pads') return go('controllers');
     if (d.a === 'done') return go('');
     if (d.a === 'event') { if (await requireVolunteer()) go('settings'); return; }

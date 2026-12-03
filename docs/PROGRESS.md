@@ -64,10 +64,9 @@ Follow-up user instructions after the first prompt:
 - Old session 32005d93-790d-4c68-a559-62a56cda83af (transcript, tool results, file history, session-env) copied from ~/.claude-a to ~/.claude. Originals kept. Transcripts stay outside this repo.
 - State at handoff: working tree clean and in sync with origin. The .exe has NOT been rebuilt since the controller/settings, PDF, player-name and on-screen-keyboard changes; START_DESKTOP_APP.bat runs the current source. Rebuild with `python desktop/build.py`.
 
-## Phone as controller via QR code (no physical pads at the event)
-- desktop/mi_app/phonepad.py: LAN server on TCP 4180 (page + WebSocket only; Node backend stays on 127.0.0.1), random join key in data-dir/phone_key.txt, 4 player slots, release after 1.5 s silence, drop after 5 s, slot held 60 s. QR made offline with segno.
-- desktop/phone/: PS-style touch controller (D-pad, two sticks, face + shoulder buttons, Share/Options).
-- Phones are merged into window.__miPush as standard gamepads. frontend/js/phone.js: QR card on start screen, 📱 button in the top bar (pauses a running mission), corner QR card when a phone drops, QR in Dual Control's disconnect overlay; button in My settings.
-- Fixes found on the way: first controller focus no longer lands on in-game Home; Dual Control overlay no longer rebuilds its buttons every frame.
-- Tests (SIMULATED phone in headless Chromium, no real handset): tests/e2e/phone_desktop.mjs 19/19 (ar), phone_games.mjs 6/6 screen missions start and take focus; padnav 11/11; node unit 56/56; tests/unit/test_phonepad.py 10/10.
-- NOT done: real phone test; firewall rule (user runs ALLOW_PHONE_CONTROLLER.bat); EXE rebuild (user's EXE from dist/ was running, so dist/ was not touched). Source run: START_DESKTOP_APP.bat.
+## Phone as controller via QR code: built, then REMOVED (3 Dec 2026)
+- Commit ed23c1e added it; physical controllers were found, so the phone parts were taken out again (server, phone page, QR UI, firewall .bat, tests).
+- Kept from that commit: .gitignore for __pycache__/*.pyc; padnav `primary()` never starts on in-game Home/top bar; Dual Control `center()` only rewrites the overlay when it changes.
+- Dual Control controller flow fixed afterwards: B on any working pad exits the "controller disconnected" screen (menu navigation is off there); the disconnect overlay is no longer redrawn every frame after reconnect; A on a focused "Controller setup" button no longer also starts the run; the 0.5 s "sticks centred" wait after a reconnect is in seconds, not frames.
+- English privacy note no longer says "we do not ask for a child's name" (the name is optional with parent agreement).
+- Game-logic review fixes (3 Dec): Glitch "Shape helper" no longer leaves an old countdown running (it could auto-fail later questions); Sound's volunteer "show the sound" works with a pad's A (shows 3 s); Memory seconds clamped 2..30; Dual Control "no timers" now really has no time limit; hard-level robot chaser waits 2 s after GO; detective hint tells pad users to pick an answer from the buttons; a dialog on top of Dual Control (e.g. "leave the mission?") is always pad-driven. Check: tests/e2e/review_fixes.mjs (Glitch timer case only exercised on a level without a timer).

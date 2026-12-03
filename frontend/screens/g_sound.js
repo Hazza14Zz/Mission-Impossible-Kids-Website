@@ -34,6 +34,8 @@ export default function mount(root, ctx) {
     const sec = root.querySelector('#secret'), rev = root.querySelector('#reveal');
     const show = () => { sec.hidden = false; sec.textContent = SOUND_ACTION[r.target][lang()]; }, hide = () => { sec.hidden = true; sec.textContent = ''; };
     rev.addEventListener('pointerdown', show); ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((e) => rev.addEventListener(e, hide));
+    // a controller's A arrives as a plain click (detail 0): show the secret for a few seconds
+    let revT = null; rev.addEventListener('click', (e) => { if (e.detail === 0) { show(); sc.clear(revT); revT = sc.timeout(hide, 3000); } });
     rev.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') show(); }); rev.addEventListener('keyup', hide);
     root.querySelector('#vis').onclick = () => { visual = !visual; const l = root.querySelector('#listen'); l.classList.toggle('visual', visual); root.querySelector('#vis').setAttribute('aria-pressed', visual); root.querySelector('#lmsg').textContent = t(visual ? 'sd_watch' : 'sd_listen'); };
     root.querySelector('#made').onclick = () => {

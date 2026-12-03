@@ -12,7 +12,6 @@ and Python libraries are shipped as separate, replaceable files (DLL/PYD) inside
 | Node.js 24 (`runtime/node.exe`) | local backend runtime | MIT, plus bundled dependency licences (V8 BSD-3, OpenSSL Apache-2.0, ICU, etc.). Full text: https://github.com/nodejs/node/blob/main/LICENSE |
 | PyInstaller 6 (bootloader) | packaging | GPL v2 with the bootloader exception that allows distributing the resulting application under any licence |
 | SQLite (inside Node `node:sqlite`) | local database | Public domain |
-| segno | QR code for the phone controller | BSD 3-Clause |
 | Baloo Bhaijaan 2, Baloo 2 | display fonts | SIL Open Font License 1.1 |
 | IBM Plex Sans Arabic | Arabic body font | SIL Open Font License 1.1 |
 | Plus Jakarta Sans | Latin body font | SIL Open Font License 1.1 |

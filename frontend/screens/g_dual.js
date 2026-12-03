@@ -3,7 +3,6 @@
 import { T, t } from '/js/i18n.js';
 import { sfx } from '/js/audio.js';
 import { icon } from '/js/icons.js';
-import { phoneQrHtml } from '/js/phone.js';
 import { loadCtrl, saveCtrl, readPads, resolve, readopt, shortId, autoAssign } from '/js/pads.js';
 import { mapInputs, newlyPressed, applyDeadzone } from '/games/dual/inputmap.js';
 import { newState, step, DT, W, VEH, PHYS, rectOf, gateOn, gateWarn, avoided, progress, CATCH_DIST } from '/games/dual/logic.js';
@@ -19,7 +18,7 @@ export default function mount(root, ctx) {
   const reduced = document.documentElement.classList.contains('reduced');
   let phase = 'setup';              // setup | countdown | running | disconnected | ending | done
   let S = newState(course), kb = {}, snaps = [], prevSnaps = [], inp = { fwd: 0, lat: 0 };
-  let acc = 0, lastT = 0, frames = 0, fpsSum = 0, fpsN = 0, ending = null, endT = 0, lostSlots = [], neutralFor = 0, gateLock = false, confirmNeeded = {};
+  let acc = 0, lastT = 0, frames = 0, fpsSum = 0, fpsN = 0, ending = null, endT = 0, lostSlots = [], neutralFor = 0, lastDt = 0.016, gateLock = false, confirmNeeded = {};
   const lines = Array.from({ length: 26 }, (_, i) => ({ x: Math.random(), y: Math.random(), l: 0.4 + Math.random() * 0.8 }));
   const debug = { fps: 0, course, state: S, get phase() { return phase; }, get input() { return inp; }, frames: 0, ctrl };
   window.__dual = debug;
@@ -69,6 +68,7 @@ export default function mount(root, ctx) {
 
   // ------------------------------------------------------------ flow
   let shown = null;
+  const simCourse = ctx.noTimers ? { ...course, timeLimit: Infinity } : course;   // "no timers" really means no time limit
   const center = (html) => { if (html === shown && el('#dcenter').innerHTML) return; shown = html; el('#dcenter').innerHTML = html; el('#dcenter').hidden = !html; import('/js/i18n.js').then((i) => i.applyI18n(el('#dcenter'))); };
   function setup() {
     phase = 'setup'; poll();
@@ -95,15 +95,18 @@ export default function mount(root, ctx) {
   // ------------------------------------------------------------ disconnect / reconnect (never a failure)
   function overlayDisc() {
     const names = lostSlots.map((k) => t(k === 'p1' ? 'dc_p1' : 'dc_p2')).join(' + ');
-    center(`<div class="dsetup"><h2>⏸ ${T('dc_disc')}</h2><p class="big">${names}</p><p>${T('dc_reconnect')}</p>${phoneQrHtml('indrop')}<div class="row"><button class="btn ghost" id="dcancel">${T('exit')}</button></div></div>`);
+    center(`<div class="dsetup"><h2>⏸ ${T('dc_disc')}</h2><p class="big">${names}</p><p>${T('dc_reconnect')}</p><div class="row"><button class="btn ghost" id="dcancel">${T('exit')} (B / ○)</button></div></div>`);
     el('#dcancel').onclick = () => ctx.go('wheel');
   }
   function checkDisc() {
     const lost = ['p1', 'p2'].filter((k) => ctrl[k] && !resolve(snaps, ctrl[k]));
     if (lost.length && phase === 'running') { lostSlots = lost; phase = 'disconnected'; clock.pause(); confirmNeeded = {}; sfx.bad(); overlayDisc(); }
     else if (phase === 'disconnected') {
-      lostSlots = lost; overlayDisc();
-      if (!lost.length) {
+      lostSlots = lost;
+      if (lost.length) {
+        overlayDisc();
+        if (snaps.some((p, i) => p && p.buttons[1]?.pressed && !prevSnaps[i]?.buttons?.[1]?.pressed)) return ctx.go('wheel');
+      } else {
         // reconnected: each returned controller must press a button, then sticks must rest at neutral for 0.5s
         const pressed = newlyPressed(prevSnaps, snaps);
         for (const k of ['p1', 'p2']) if (ctrl[k] && pressed.includes(ctrl[k].index)) confirmNeeded[k] = true;
@@ -112,8 +115,8 @@ export default function mount(root, ctx) {
         center(`<div class="dsetup"><h2>✔ ${T('dc_back')}</h2><p class="big">${need.map((k) => `${t(k === 'p1' ? 'dc_p1' : 'dc_p2')} ${confirmNeeded[k] ? '✓' : '…'}`).join('   ')}</p><p>${T(confirmed ? 'dc_release' : 'dc_press')}</p></div>`);
         if (confirmed) {
           const neutral = Math.abs(inp.fwd) < 0.01 && Math.abs(inp.lat) < 0.01;
-          neutralFor = neutral ? neutralFor + 1 : 0;
-          if (neutralFor > 30) { neutralFor = 0; phase = 'countdown'; resumeAfter(); }
+          neutralFor = neutral ? neutralFor + lastDt : 0;           // seconds, not frames (same on 30 and 144 Hz)
+          if (neutralFor >= 0.5) { neutralFor = 0; phase = 'countdown'; resumeAfter(); }
         }
       }
     }
@@ -126,7 +129,7 @@ export default function mount(root, ctx) {
   // ------------------------------------------------------------ main loop
   let stopLoop = null;
   function frame(now) {
-    const dtReal = Math.min(0.05, (now - (frame.last || now)) / 1000 || 0.016); frame.last = now;
+    const dtReal = Math.min(0.05, (now - (frame.last || now)) / 1000 || 0.016); frame.last = now; lastDt = dtReal;
     frames++; debug.frames = frames;
     if (dtReal > 0) { fpsSum += 1 / dtReal; fpsN++; debug.fps = Math.round(fpsSum / fpsN); if (fpsN > 240) { fpsSum = fpsSum / fpsN * 60; fpsN = 60; } }
     const { p1, p2 } = poll();
@@ -134,13 +137,13 @@ export default function mount(root, ctx) {
       if (autoAssign(ctrl, snaps)) { saveCtrl(ctrl); setup(); }
       // any pad: A or Start begins the run
       const hit = snaps.some((p, i) => p && [0, 9].some((b) => p.buttons[b]?.pressed && !prevSnaps[i]?.buttons?.[b]?.pressed));
-      if (hit) begin();
+      if (hit && !document.activeElement?.matches('#dcenter button:not(#dgo)')) begin();
     }
     if (phase === 'running' || phase === 'disconnected') checkDisc();
     if (clock.paused && phase === 'running') { render(now); return; }
     if (phase === 'running') {
       acc += dtReal; let n = 0;
-      while (acc >= DT && n < 14 && S.status === 'running') { step(S, course, inp, DT); acc -= DT; n++; }
+      while (acc >= DT && n < 14 && S.status === 'running') { step(S, simCourse, inp, DT); acc -= DT; n++; }
       if (acc > DT * 14) acc = 0;
       if (S.status !== 'running') conclude();
     }
