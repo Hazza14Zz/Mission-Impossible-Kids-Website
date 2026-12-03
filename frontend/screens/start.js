@@ -18,11 +18,11 @@ export default function start(root, { sc, go }) {
       <div class="seg" id="count">
         ${[1, 2, 3, 5].map((n) => `<button data-n="${n}" aria-pressed="false">${n}</button>`).join('')}<button data-n="free" aria-pressed="false">${T('free_mode')}</button>
       </div>
-      <details class="nick">
-        <summary>${T('nick_toggle')}</summary>
-        <div class="nick-body"><label class="chk"><input type="checkbox" id="guardian"> <span>${T('guardian_ok')}</span></label>
-        <input class="field" id="nick" maxlength="24" ${A('placeholder', 'nick_placeholder')} disabled></div>
-      </details>
+      <div class="nick">
+        <h3>${T('nick_toggle')}</h3>
+        <div class="nick-body"><input class="field" id="nick" maxlength="30" autocomplete="off" ${A('placeholder', 'nick_placeholder')}>
+        <label class="chk"><input type="checkbox" id="guardian"> <span>${T('guardian_ok')}</span></label></div>
+      </div>
       <button class="btn yellow xl" id="create">${T('create_agent')}</button>
     </div>
     <aside class="panel start-side">
@@ -40,11 +40,14 @@ export default function start(root, { sc, go }) {
   sc.delegate(root, 'click', '[data-level]', (e, b) => { level = b.dataset.level; sfx.click(); paint(); });
   sc.delegate(root, 'click', '#count button', (e, b) => { target = b.dataset.n === 'free' ? null : +b.dataset.n; sfx.click(); paint(); });
   const g = root.querySelector('#guardian'), nick = root.querySelector('#nick');
-  sc.on(g, 'change', () => { nick.disabled = !g.checked; if (!g.checked) nick.value = ''; });
+  sc.on(nick, 'input', () => { if (nick.value.trim() && !g.checked) g.closest('.chk').classList.add('need'); });
+  sc.on(g, 'change', () => g.closest('.chk').classList.remove('need'));
   sc.on(root.querySelector('#create'), 'click', async () => {
-    if (busy) return; busy = true;
+    if (busy) return;
+    if (nick.value.trim() && !g.checked) { g.closest('.chk').classList.add('need'); g.focus(); return toast(t('nick_need_ok'), 'bad'); }
+    busy = true;
     try {
-      const a = await post('/api/agents', { difficulty: level, target, nickname: g.checked ? nick.value : null, guardian_ok: g.checked });
+      const a = await post('/api/agents', { difficulty: level, target, nickname: g.checked ? nick.value.trim() : null, guardian_ok: g.checked });
       await setAgent(a.id); sfx.win(); confetti(40);
       await modal({
         title: T('agent_ready'),

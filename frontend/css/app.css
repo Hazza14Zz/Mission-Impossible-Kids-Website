@@ -137,7 +137,7 @@ html.reduced *,html.reduced *::before,html.reduced *::after{animation-duration:.
 .lvlcard{display:grid;justify-items:center;gap:.1rem;padding:.7rem;border:.2rem solid var(--navy);border-radius:1.2rem;background:#fff;color:var(--navy);font-family:var(--disp)}
 .lvlcard .lv-i{font-size:1.5rem;color:var(--orange)}.lvlcard .lv-n{font-size:1.9rem;font-weight:800}.lvlcard .lv-a{font-size:1rem;font-family:var(--body)}
 .lvlcard[aria-pressed=true]{background:var(--yellow);transform:translateY(-.2rem);box-shadow:0 .35rem 0 var(--navy3)}
-.nick summary{cursor:pointer;color:#3A4A60;font-weight:700}.nick-body{display:grid;gap:.5rem;margin-top:.5rem}
+.nick h3{margin:.2rem 0}.chk.need{color:#B91C1C;font-weight:700}.nick-body{display:grid;gap:.5rem;margin-top:.5rem}
 .start-side{display:grid;gap:.8rem;align-content:start}
 .resume-row{display:flex;align-items:center;gap:.4rem}.pfx{font-family:var(--disp);font-size:1.3rem;font-weight:800}
 
@@ -432,3 +432,5 @@ fieldset label{display:grid;gap:.15rem;font-weight:700;font-size:.98rem}fieldset
 .pf-t{min-width:7rem}.pf-step{display:flex;align-items:center;gap:.5rem}.pf-step b{min-width:3.4rem;text-align:center}
 .pf-row{padding:.3rem .8rem;font-size:1.05rem;color:var(--navy,#0B1B3A);background:#E8EEF8}
 .pf-row .btn{padding:.35rem .9rem;font-size:1.05rem;min-height:0}.prefsscr h1{margin:0;font-size:1.8rem}.prefsscr .hint{margin:0}
+
+.agent-name{font-family:var(--disp);font-weight:800;color:#fff;font-size:1.15rem;max-width:11rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

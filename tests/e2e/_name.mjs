@@ -1,0 +1,14 @@
+import { launch } from './lib.mjs';
+const { page, errors } = await launch({ lang: 'ar' });
+const sleep = (ms) => page.waitForTimeout(ms);
+await page.cdp('Network.enable'); await page.cdp('Network.clearBrowserCache');
+await page.evaluate(() => { localStorage.removeItem('mi.agent'); location.hash = '#/start'; location.reload(); }); await sleep(2500);
+await page.screenshot({ path: 'QA/screenshots/start_name_ar.png' });
+await page.locator('#nick').fill('سلطان الأحمد');
+await page.locator('#create').click(); await sleep(600);
+console.log('without consent ->', await page.evaluate(() => location.hash), await page.locator('.chk.need').count());
+await page.locator('#guardian').click(); await page.locator('#create').click(); await sleep(1200);
+await page.screenshot({ path: 'QA/screenshots/start_name_ready_ar.png' });
+await page.locator('.modal .btn').last().click(); await sleep(1000);
+console.log(await page.evaluate(() => location.hash + ' | ' + document.querySelector('#topbar .agentbar').innerText.replace(/\n/g, ' ')), JSON.stringify(errors));
+process.exit(0);

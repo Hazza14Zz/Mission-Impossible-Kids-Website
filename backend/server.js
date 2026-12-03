@@ -114,7 +114,7 @@ async function api(req, res, url) {
     const x = await body();
     const diff = ['easy', 'medium', 'hard'].includes(x.difficulty) ? x.difficulty : 'medium';
     const target = x.target === null ? null : [1, 2, 3, 5].includes(x.target) ? x.target : D.getSettings().default_missions;
-    const nick = x.guardian_ok === true && x.nickname ? String(x.nickname).trim().slice(0, 24) : null;
+    const nick = x.guardian_ok === true && x.nickname ? String(x.nickname).trim().slice(0, 30) : null;
     if (x.volunteer === true) need(req, url);                   // a volunteer standing in as a team partner
     return send(res, 201, D.createAgent({ nickname: x.volunteer === true ? null : nick, difficulty: diff, target: x.volunteer === true ? null : target, test: TEST_MODE, volunteer: x.volunteer === true }));
   }

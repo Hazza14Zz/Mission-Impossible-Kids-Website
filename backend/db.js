@@ -113,7 +113,7 @@ export function updateSession(agentId, patch) {
   return getAgent(agentId);
 }
 export function setNickname(agentId, nickname) {
-  const n = nickname ? String(nickname).trim().slice(0, 24) : null;
+  const n = nickname ? String(nickname).trim().slice(0, 30) : null;
   run('UPDATE agents SET nickname=? WHERE id=?', n || null, agentId);
 }
 

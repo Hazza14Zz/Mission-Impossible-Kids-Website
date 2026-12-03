@@ -34,12 +34,12 @@ export const STRINGS = {
   start_mission: s('ابدأ المهمة', 'Start mission'), continue_mission: s('تابع المهمة', 'Continue mission'), new_agent: s('عميل جديد', 'New agent'),
   privacy_link: s('إشعار الخصوصية لأولياء الأمور', 'Privacy notice for parents'), privacy_title: s('إشعار الخصوصية', 'Privacy notice'),
   privacy_body: s(
-    `<p>لا نطلب اسم الطفل ولا عمره ولا صورته ولا رقم هاتفه. يحصل كل طفل على رمز عميل مجهول مثل AGENT-0001، واللقب اختياري وبموافقتكم فقط.</p>
+    `<p>لا نطلب عمر الطفل ولا صورته ولا رقم هاتفه. يحصل كل طفل على رمز عميل مثل AGENT-0001، واسم اللاعب اختياري ولا يُحفظ إلا بموافقتكم، ويظهر فقط في تقرير هذا الطفل.</p>
      <p>لا توجد كاميرا ولا ميكروفون ولا إعلانات ولا تتبّع سلوكي ولا لوحة صدارة بأسماء الأطفال.</p>
      <p>إذا رغبتم باستلام التقرير بالبريد الإلكتروني فاكتبوا عنوانكم بأنفسكم ووافقوا صراحةً. تُعالج خدمة Brevo عنوان البريد وملف التقرير المرفق لغرض التسليم فقط، ولا نضيفكم إلى أي قائمة تسويقية.</p>
      <p>نحتفظ بعنوان البريد مدة قصيرة فقط لإتمام الإرسال وإعادة المحاولة ثم يُحذف، وتبقى إحصاءات الفعالية العامة مجهولة الهوية. يمكنكم تنزيل التقرير دون إدخال بريد.</p>
      <p>يُستخدم هذا الركن بعد موافقة المدرسة، وهذا الإشعار تعريف مبسّط ولا يُعد شهادة امتثال قانوني.</p>`,
-    `<p>We do not ask for a child's name, age, photo or phone number. Each child gets an anonymous agent ID such as AGENT-0001. A nickname is optional and only with a parent's agreement.</p>
+    `<p>We do not ask for a child's name, age, photo or phone number. Each child gets an anonymous agent ID such as AGENT-0001. The player's name is optional and is saved only with a parent's agreement; it appears only on that child's own report.</p>
      <p>There is no camera, no microphone, no advertising, no behavioural tracking and no leaderboard that names children.</p>
      <p>If you want the report by e-mail, you type your own address and agree explicitly. Brevo processes the e-mail address and the attached report only to deliver it, and we never add you to a marketing list.</p>
      <p>The address is kept only briefly to finish sending and retry, then deleted. Event-wide statistics stay anonymous. You can download the report without giving an e-mail address.</p>
@@ -47,7 +47,8 @@ export const STRINGS = {
   start_title: s('عميل جديد', 'New agent'), choose_level: s('اختر المستوى', 'Choose a level'),
   level_hint: s('الأعمار تقريبية ويمكن تغيير المستوى في أي وقت.', 'Ages are only a guide. You can change the level any time.'),
   how_many: s('عدد المهمات', 'Number of missions'),
-  nick_toggle: s('لقب اختياري (بموافقة ولي الأمر)', 'Optional nickname (with a parent’s agreement)'), guardian_ok: s('وافق ولي الأمر على استخدام لقب', 'A parent agrees to a nickname'), nick_placeholder: s('اللقب', 'Nickname'),
+  nick_toggle: s('اسم اللاعب', 'Player name'), guardian_ok: s('وافق ولي الأمر على كتابة الاسم في التقرير', 'A parent agrees to the name being used in the report'), nick_placeholder: s('اكتب اسم اللاعب (اختياري)', 'Type the player’s name (optional)'),
+  nick_need_ok: s('أكّد موافقة ولي الأمر لحفظ الاسم، أو امسح الاسم', 'Tick the parent’s agreement to save the name, or clear the name'),
   create_agent: s('أنشئ العميل', 'Create agent'), agent_ready: s('عميلك جاهز!', 'Your agent is ready!'), agent_ready_text: s('هذا رمزك السري. هيا ندوّر العجلة!', 'This is your secret ID. Let’s spin the wheel!'),
   resume_title: s('عميل موجود', 'Returning agent'), resume_text: s('اكتب رقم العميل لمتابعة مهماته.', 'Type the agent number to continue.'), resume_btn: s('متابعة', 'Continue'),
   agent_not_found: s('لم نجد هذا العميل', 'Agent not found'),

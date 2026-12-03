@@ -79,7 +79,7 @@ function renderTop() {
   const { name } = parse();
   top.innerHTML = `
     <button class="brand" data-act="home" ${A('aria-label', 'nav_home')}><img src="/assets/images/logo_wheel_mark.svg" alt=""><b>${T('brand_short')}</b></button>
-    <div class="agentbar">${a ? `<span class="agent-chip" dir="ltr">${a.id}</span><span class="dots" ${target ? '' : 'hidden'} aria-label="${sum.attemptedUnique}/${target}">${dots}</span>${target == null ? `<span class="chip">${T('free_mode')}</span>` : ''}<span class="chip lvl-${difficulty()}">${T('diff_' + difficulty())}</span>` : ''}</div>
+    <div class="agentbar">${a ? `<span class="agent-chip" dir="ltr">${a.id}</span>${a.nickname ? `<span class="agent-name">${a.nickname.replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';')}</span>` : ''}<span class="dots" ${target ? '' : 'hidden'} aria-label="${sum.attemptedUnique}/${target}">${dots}</span>${target == null ? `<span class="chip">${T('free_mode')}</span>` : ''}<span class="chip lvl-${difficulty()}">${T('diff_' + difficulty())}</span>` : ''}</div>
     <div class="tools">
       ${name ? `<button class="tbtn navbtn" data-act="back">${getLang() === 'ar' ? '→' : '←'} <b>${T('nav_back')}</b></button>
       <button class="tbtn navbtn home" data-act="home">🏠 <b>${T('home_btn')}</b></button>` : ''}

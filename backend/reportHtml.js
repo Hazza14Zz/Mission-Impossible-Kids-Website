@@ -7,7 +7,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const T = {
   ar: {
     brand: 'مهمة المستحيل — العميل الصغير', brand2: 'MISSION IMPOSSIBLE — KIDS EDITION',
-    reportTitle: 'تقرير العميل الصغير', agent: 'رقم العميل', nick: 'اللقب', date: 'تاريخ التقرير',
+    reportTitle: 'تقرير العميل الصغير', agent: 'رقم العميل', nick: 'اسم اللاعب', date: 'تاريخ التقرير',
     tiles: ['مهمات خاضها', 'مهمات أنجزها', 'محاولات لم تكتمل', 'وقت النشاط'],
     tilesNote: ['مهمات مختلفة', 'مهمات مختلفة', 'من إجمالي المحاولات', 'مجموع المحاولات'],
     missions: 'نتائج المهمات', mission: 'المهمة', level: 'المستوى', tries: 'المحاولات', result: 'النتيجة', highlights: 'أبرز ما حققه',
@@ -21,7 +21,7 @@ const T = {
   },
   en: {
     brand: 'MISSION IMPOSSIBLE — KIDS EDITION', brand2: 'مهمة المستحيل — العميل الصغير',
-    reportTitle: 'Junior Secret Agent Report', agent: 'Agent ID', nick: 'Nickname', date: 'Report date',
+    reportTitle: 'Junior Secret Agent Report', agent: 'Agent ID', nick: 'Player name', date: 'Report date',
     tiles: ['Missions played', 'Missions completed', 'Unsuccessful attempts', 'Activity time'],
     tilesNote: ['different missions', 'different missions', 'out of all attempts', 'all attempts together'],
     missions: 'Mission results', mission: 'Mission', level: 'Level', tries: 'Attempts', result: 'Result', highlights: 'Highlights',
