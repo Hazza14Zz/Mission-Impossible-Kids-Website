@@ -59,3 +59,7 @@ Follow-up user instructions after the first prompt:
 ## Player name at agent creation
 - Create-agent screen now has an open "Player name" field (no collapsed box), max 30 chars, with a parent-agreement tick (the name is only saved with it; typing a name without the tick shows a red hint and blocks creation). Name shows next to the agent ID in the top bar, in the report ("Player name"/"اسم اللاعب") and on the certificate. Privacy notice text updated. Tested in the desktop app (simulated UI, QA/screenshots/start_name_ar.png).
 - On-screen keyboard (frontend/js/osk.js): ⌨ button next to the player-name field, and A on that field with a pad opens it. Arabic + English layouts, shift, space, backspace, clear, Done; works with touch, mouse and pad (D-pad moves, A types, B closes). Verified in the desktop app with SIMULATED pad input: typed Arabic and English, closed with B; padnav 11/11 still passes; the name and "اسم اللاعب" label render correctly in the AR report (QA/pdf_final/NAME_AGENT-0001_*.pdf).
+
+## 2026-12-03 - moved to another Claude profile
+- Old session 32005d93-790d-4c68-a559-62a56cda83af (transcript, tool results, file history, session-env) copied from ~/.claude-a to ~/.claude. Originals kept. Transcripts stay outside this repo.
+- State at handoff: working tree clean and in sync with origin. The .exe has NOT been rebuilt since the controller/settings, PDF, player-name and on-screen-keyboard changes; START_DESKTOP_APP.bat runs the current source. Rebuild with `python desktop/build.py`.
