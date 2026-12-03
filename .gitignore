@@ -10,3 +10,5 @@ production/
 reports/
 QA/screenshots/dev_*
 QA/screenshots/ERR_*
+dist/
+build/

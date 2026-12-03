@@ -1,28 +1,50 @@
 {
-  "at": "2026-12-02T19:27:33.385Z",
+  "at": "2026-12-03T05:52:30.285Z",
   "lang": "ar",
   "level": "medium",
   "results": [
     {
-      "game": "reverse",
+      "game": "tower",
       "lang": "ar",
       "level": "medium",
       "expect": "pass",
       "screen": "win",
       "recorded": "pass",
-      "verification": "auto",
-      "ms": 9439,
+      "verification": "volunteer",
+      "ms": 997,
       "ok": true
     },
     {
-      "game": "reverse",
+      "game": "engineer",
+      "lang": "ar",
+      "level": "medium",
+      "expect": "pass",
+      "screen": "win",
+      "recorded": "pass",
+      "verification": "volunteer",
+      "ms": 502,
+      "ok": true
+    },
+    {
+      "game": "tower",
       "lang": "ar",
       "level": "medium",
       "expect": "fail",
       "screen": "try",
       "recorded": "fail",
-      "verification": "auto",
-      "ms": 14112,
+      "verification": "volunteer",
+      "ms": 435,
+      "ok": true
+    },
+    {
+      "game": "engineer",
+      "lang": "ar",
+      "level": "medium",
+      "expect": "fail",
+      "screen": "try",
+      "recorded": "fail",
+      "verification": "volunteer",
+      "ms": 565,
       "ok": true
     }
   ],

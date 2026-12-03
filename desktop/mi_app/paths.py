@@ -39,11 +39,11 @@ def data_dir(override: str | None = None) -> Path:
 
 
 def icon_path() -> Path | None:
-    for p in (resource_root() / "desktop_icon" / "mission.ico", Path(__file__).resolve().parents[1] / "icon" / "mission.ico"):
+    for p in (resource_root().parent / "desktop_icon" / "mission.ico", Path(__file__).resolve().parents[1] / "icon" / "mission.ico"):
         if p.exists():
             return p
     return None
 
 
 def inject_dir() -> Path:
-    return (resource_root() / "desktop_inject") if FROZEN else Path(__file__).resolve().parents[1] / "inject"
+    return (resource_root().parent / "desktop_inject") if FROZEN else Path(__file__).resolve().parents[1] / "inject"

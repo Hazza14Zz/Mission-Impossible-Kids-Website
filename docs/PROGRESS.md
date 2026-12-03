@@ -41,3 +41,7 @@ Follow-up user instructions after the first prompt:
 - All databases reset (event %LOCALAPPDATA%\MissionImpossible, web data/, test copy) with backups; first child = AGENT-0001. Brevo key + settings kept.
 - New START_DESKTOP_APP.bat = event launcher (fullscreen, real data, no debug port). RUN_DESKTOP_DEV.bat is for tests only.
 - --self-test now uses a throw-away data folder (it used to leave a test agent in the event DB).
+
+## 2026-12-03 - built EXE
+- dist/MissionImpossible/MissionImpossible.exe (+ dist/MissionImpossible_Portable.zip) built from latest code; fixed frozen-build icon/inject paths (self-test failed before). EXE: 18/18 games AR medium, padnav 11/11, dual easy all pass (simulated pads).
+- START_EXE_APP.bat launches it with the real event data.

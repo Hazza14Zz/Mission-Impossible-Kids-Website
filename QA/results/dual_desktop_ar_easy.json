@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-02T12:49:52.946Z",
+  "at": "2026-12-03T05:55:32.984Z",
   "lang": "ar",
   "level": "easy",
   "rows": [
@@ -35,16 +35,16 @@
     {
       "name": "partner agent sees the SAME shared team attempt",
       "ok": true,
-      "partner": "AGENT-0047",
+      "partner": "AGENT-0022",
       "same": true
     },
     {
       "name": "team result is counted once in event statistics",
       "ok": true,
-      "teamAttempts": 2,
+      "teamAttempts": 1,
       "dual": {
-        "attempts": 2,
-        "passed": 2,
+        "attempts": 1,
+        "passed": 1,
         "failed": 0
       }
     },
